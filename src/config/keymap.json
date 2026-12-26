@@ -1,0 +1,11 @@
+{
+  "ArrowUp": "up", "KeyW": "up",
+  "ArrowDown": "down", "KeyS": "down",
+  "ArrowLeft": "left", "KeyA": "left",
+  "ArrowRight": "right", "KeyD": "right",
+  "KeyZ": "a", "Enter": "a", "Space": "a", "NumpadEnter": "a",
+  "KeyX": "b", "Escape": "b", "Backspace": "b", "KeyB": "branches",
+  "ShiftLeft": "run", "ShiftRight": "run",
+  "KeyP": "phone", "KeyV": "bike", "KeyM": "menu", "Tab": "menu",
+  "KeyC": "ward", "KeyF": "light", "KeyQ": "prev", "KeyE": "next", "KeyT": "speed", "KeyR": "phone", "ControlLeft": "bike"
+}

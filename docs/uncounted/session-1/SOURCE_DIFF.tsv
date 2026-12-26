@@ -1,0 +1,110 @@
+path	v17_bytes	v14_bytes	comparison
+App.tsx	542	519	newer / changed
+assets/cg_1987.jpg	106696	106696	same
+assets/cg_arrival.jpg	153361	—	v17 only
+assets/cg_bluebell.jpg	105981	—	v17 only
+assets/cg_classroom.jpg	136184	—	v17 only
+assets/cg_clock.jpg	142991	—	v17 only
+assets/cg_festival.jpg	121375	121375	same
+assets/cg_historical.jpg	136461	—	v17 only
+assets/cg_lamps12.jpg	93979	93979	same
+assets/cg_lamps13.jpg	54054	54054	same
+assets/cg_manor.jpg	113427	113427	same
+assets/cg_negative.jpg	128677	—	v17 only
+assets/cg_print.jpg	211312	—	v17 only
+assets/cg_quiet.jpg	61855	61855	same
+assets/cg_storm.jpg	186408	186408	same
+assets/font/AsteriaPixel.ttf	13236	13236	same
+assets/halden.jpg	465465	—	v17 only
+assets/hollow.jpg	30626	30626	same
+assets/icon.png	92797	92797	same
+assets/night_hollow.jpg	116710	—	v17 only
+assets/night_listener.jpg	191288	—	v17 only
+assets/night_mirror.jpg	129424	—	v17 only
+assets/night_warden.jpg	190668	—	v17 only
+assets/opening.mp4	4225930	—	v17 only
+assets/quiet_cry.wav	130580	—	v17 only
+assets/raw/cg_festival.missing-PNG	—	0	v14 only
+assets/raw/cg_lamps12.missing-PNG	—	0	v14 only
+assets/raw/cg_lamps13.missing-PNG	—	0	v14 only
+assets/raw/cg_manor.missing-PNG	—	0	v14 only
+assets/raw/cg_quiet.missing-PNG	—	0	v14 only
+assets/raw/cg_storm.missing-PNG	—	0	v14 only
+assets/raw/cg_unknown_year.missing-PNG	—	0	v14 only
+assets/raw/hollow.missing-PNG	—	0	v14 only
+assets/raw/icon.missing-PNG	—	0	v14 only
+assets/raw/title_bg.misssing-PNG	—	0	v14 only
+assets/title_bg.jpg	174595	174595	same
+config/keymap.json	520	520	same
+index.css	67	—	v17 only
+joiplay-entry.js	303	242	newer / changed
+js/boot.d.ts	76	76	same
+js/boot.js	1046	895	newer / changed
+js/cinema/contact.js	10606	—	v17 only
+js/cinema/opening.js	6644	—	v17 only
+js/cinema/sequence.js	11555	—	v17 only
+js/core/asteria_time.js	3805	3805	same
+js/core/audio_engine.js	29063	24112	newer / changed
+js/core/context.js	1616	1607	newer / changed
+js/core/input_controller.js	8359	7828	newer / changed
+js/core/report.js	5785	2912	newer / changed
+js/core/restore.js	2890	—	v17 only
+js/core/save_manager.js	4322	4094	newer / changed
+js/core/scene.js	4644	4644	same
+js/core/transition.js	2398	2466	newer / changed
+js/gameplay/arcade_art.js	1633	—	v17 only
+js/gameplay/arcade_classics.js	11887	—	v17 only
+js/gameplay/arcade_games.js	58678	66700	newer / changed
+js/gameplay/awareness.js	10210	10210	same
+js/gameplay/cafe_shops.js	13266	13060	newer / changed
+js/gameplay/chess.js	11812	—	v17 only
+js/gameplay/engine.js	55384	52011	newer / changed
+js/gameplay/errands.js	4976	4976	same
+js/gameplay/moth_maze.js	9227	—	v17 only
+js/gameplay/puzzles.js	11050	11050	same
+js/gameplay/quiet_hour.js	32300	31852	newer / changed
+js/gameplay/score_levels.js	1985	1985	same
+js/gameplay/secrets.js	10508	10508	same
+js/gameplay/ward_trials.js	10387	—	v17 only
+js/legacy/polyfills.js	3176	3176	same
+js/narrative/library_books.js	7797	7797	same
+js/narrative/npc_roster.js	40954	40954	same
+js/narrative/npc_traits.js	16527	16527	same
+js/narrative/stargarden.js	8045	7961	newer / changed
+js/narrative/story_branches.js	13981	13981	same
+js/narrative/story_chapters.js	43262	39746	newer / changed
+js/narrative/story_messages.js	18002	17257	newer / changed
+js/ui/computer_data.js	4380	—	v17 only
+js/ui/computer_ui.js	22970	22295	newer / changed
+js/ui/load_screen.js	2370	—	v17 only
+js/ui/menus_ui.js	32839	32680	newer / changed
+js/ui/message_window.js	5005	4857	newer / changed
+js/ui/phone_ui.js	23018	22791	newer / changed
+js/ui/title_motion.js	1547	—	v17 only
+js/ui/title_ui.js	10784	—	v17 only
+js/ui/ui_kit.js	6885	6799	newer / changed
+js/world/art_characters.js	18984	18984	same
+js/world/art_core.js	5942	5942	same
+js/world/art_icons.js	7115	5985	newer / changed
+js/world/art_portraits.js	20593	20593	same
+js/world/art_props.js	47164	47164	same
+js/world/art_tiles.js	26356	26211	newer / changed
+js/world/art_vehicles.js	10030	10030	same
+js/world/bus_network.js	3009	3009	same
+js/world/chess_art.js	2236	—	v17 only
+js/world/critters.js	7764	7764	same
+js/world/drivers.js	5275	—	v17 only
+js/world/font_data.js	4953	4953	same
+js/world/harbour.js	8803	—	v17 only
+js/world/map_animations.js	9364	9364	same
+js/world/map_data.js	50698	50661	newer / changed
+js/world/sprites_renderer.js	32762	31499	newer / changed
+js/world/traffic.js	15119	14371	newer / changed
+js/world/weather.js	5956	5956	same
+main.tsx	284	201	newer / changed
+styles/computer.css	10216	—	v17 only
+styles/font.generated.css	17798	17798	same
+styles/game.css	40959	41143	newer / changed
+styles/title.css	14051	—	v17 only
+utils/cn.ts	169	—	v17 only
+vite-env.d.ts	38	38	same

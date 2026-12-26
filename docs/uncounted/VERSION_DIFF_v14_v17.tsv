@@ -1,0 +1,110 @@
+path	status	v14_bytes	v17_bytes
+src/App.tsx	changed	519	542
+src/assets/cg_1987.jpg	same	106696	106696
+src/assets/cg_arrival.jpg	v17 only	-	153361
+src/assets/cg_bluebell.jpg	v17 only	-	105981
+src/assets/cg_classroom.jpg	v17 only	-	136184
+src/assets/cg_clock.jpg	v17 only	-	142991
+src/assets/cg_festival.jpg	same	121375	121375
+src/assets/cg_historical.jpg	v17 only	-	136461
+src/assets/cg_lamps12.jpg	same	93979	93979
+src/assets/cg_lamps13.jpg	same	54054	54054
+src/assets/cg_manor.jpg	same	113427	113427
+src/assets/cg_negative.jpg	v17 only	-	128677
+src/assets/cg_print.jpg	v17 only	-	211312
+src/assets/cg_quiet.jpg	same	61855	61855
+src/assets/cg_storm.jpg	same	186408	186408
+src/assets/font/AsteriaPixel.ttf	same	13236	13236
+src/assets/halden.jpg	v17 only	-	465465
+src/assets/hollow.jpg	same	30626	30626
+src/assets/icon.png	same	92797	92797
+src/assets/night_hollow.jpg	v17 only	-	116710
+src/assets/night_listener.jpg	v17 only	-	191288
+src/assets/night_mirror.jpg	v17 only	-	129424
+src/assets/night_warden.jpg	v17 only	-	190668
+src/assets/opening.mp4	v17 only	-	4225930
+src/assets/quiet_cry.wav	v17 only	-	130580
+src/assets/raw/cg_festival.missing-PNG	v14 only	0	-
+src/assets/raw/cg_lamps12.missing-PNG	v14 only	0	-
+src/assets/raw/cg_lamps13.missing-PNG	v14 only	0	-
+src/assets/raw/cg_manor.missing-PNG	v14 only	0	-
+src/assets/raw/cg_quiet.missing-PNG	v14 only	0	-
+src/assets/raw/cg_storm.missing-PNG	v14 only	0	-
+src/assets/raw/cg_unknown_year.missing-PNG	v14 only	0	-
+src/assets/raw/hollow.missing-PNG	v14 only	0	-
+src/assets/raw/icon.missing-PNG	v14 only	0	-
+src/assets/raw/title_bg.misssing-PNG	v14 only	0	-
+src/assets/title_bg.jpg	same	174595	174595
+src/config/keymap.json	same	520	520
+src/index.css	v17 only	-	67
+src/joiplay-entry.js	changed	242	303
+src/js/boot.d.ts	same	76	76
+src/js/boot.js	changed	895	1046
+src/js/cinema/contact.js	v17 only	-	10606
+src/js/cinema/opening.js	v17 only	-	6644
+src/js/cinema/sequence.js	v17 only	-	11555
+src/js/core/asteria_time.js	same	3805	3805
+src/js/core/audio_engine.js	changed	24112	29063
+src/js/core/context.js	changed	1607	1616
+src/js/core/input_controller.js	changed	7828	8359
+src/js/core/report.js	changed	2912	5785
+src/js/core/restore.js	v17 only	-	2890
+src/js/core/save_manager.js	changed	4094	4322
+src/js/core/scene.js	same	4644	4644
+src/js/core/transition.js	changed	2466	2398
+src/js/gameplay/arcade_art.js	v17 only	-	1633
+src/js/gameplay/arcade_classics.js	v17 only	-	11887
+src/js/gameplay/arcade_games.js	changed	66700	58678
+src/js/gameplay/awareness.js	same	10210	10210
+src/js/gameplay/cafe_shops.js	changed	13060	13266
+src/js/gameplay/chess.js	v17 only	-	11812
+src/js/gameplay/engine.js	changed	52011	55384
+src/js/gameplay/errands.js	same	4976	4976
+src/js/gameplay/moth_maze.js	v17 only	-	9227
+src/js/gameplay/puzzles.js	same	11050	11050
+src/js/gameplay/quiet_hour.js	changed	31852	32300
+src/js/gameplay/score_levels.js	same	1985	1985
+src/js/gameplay/secrets.js	same	10508	10508
+src/js/gameplay/ward_trials.js	v17 only	-	10387
+src/js/legacy/polyfills.js	same	3176	3176
+src/js/narrative/library_books.js	same	7797	7797
+src/js/narrative/npc_roster.js	same	40954	40954
+src/js/narrative/npc_traits.js	same	16527	16527
+src/js/narrative/stargarden.js	changed	7961	8045
+src/js/narrative/story_branches.js	same	13981	13981
+src/js/narrative/story_chapters.js	changed	39746	43262
+src/js/narrative/story_messages.js	changed	17257	18002
+src/js/ui/computer_data.js	v17 only	-	4380
+src/js/ui/computer_ui.js	changed	22295	22970
+src/js/ui/load_screen.js	v17 only	-	2370
+src/js/ui/menus_ui.js	changed	32680	32839
+src/js/ui/message_window.js	changed	4857	5005
+src/js/ui/phone_ui.js	changed	22791	23018
+src/js/ui/title_motion.js	v17 only	-	1547
+src/js/ui/title_ui.js	v17 only	-	10784
+src/js/ui/ui_kit.js	changed	6799	6885
+src/js/world/art_characters.js	same	18984	18984
+src/js/world/art_core.js	same	5942	5942
+src/js/world/art_icons.js	changed	5985	7115
+src/js/world/art_portraits.js	same	20593	20593
+src/js/world/art_props.js	same	47164	47164
+src/js/world/art_tiles.js	changed	26211	26356
+src/js/world/art_vehicles.js	same	10030	10030
+src/js/world/bus_network.js	same	3009	3009
+src/js/world/chess_art.js	v17 only	-	2236
+src/js/world/critters.js	same	7764	7764
+src/js/world/drivers.js	v17 only	-	5275
+src/js/world/font_data.js	same	4953	4953
+src/js/world/harbour.js	v17 only	-	8803
+src/js/world/map_animations.js	same	9364	9364
+src/js/world/map_data.js	changed	50661	50698
+src/js/world/sprites_renderer.js	changed	31499	32762
+src/js/world/traffic.js	changed	14371	15119
+src/js/world/weather.js	same	5956	5956
+src/main.tsx	changed	201	284
+src/styles/computer.css	v17 only	-	10216
+src/styles/font.generated.css	same	17798	17798
+src/styles/game.css	changed	41143	40959
+src/styles/title.css	v17 only	-	14051
+src/utils/cn.ts	v17 only	-	169
+src/vite-env.d.ts	same	38	38

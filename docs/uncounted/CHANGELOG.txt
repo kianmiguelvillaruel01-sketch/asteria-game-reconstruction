@@ -1,0 +1,44 @@
+ASTERIA: WORLD BEYOND - CHANGELOG
+
+18.0  THE UNCOUNTED
+-------------------
+STORY
+  - New main story, twelve chapters, complete from first day to ending.
+    The old fifteen-chapter story is retired and kept in the v17 build.
+  - 39 clues, 5 deductions, 7 choices with later consequences.
+  - A playable memory: one house, in 1991 and now.
+  - Six side cases, eight town papers, seven books, new phone threads,
+    emails, files and three new local websites that change with the story.
+  - All 53 residents rewritten where they referred to the old story, with
+    new lines for before and after the ending, and a new secret each.
+
+NEW SYSTEMS
+  - Notebook: clues, open leads, side cases, conclusions.
+  - Objectives with several leads, done in any order.
+  - Deductions: choose a claim and the two notes that prove it. Hints after
+    two tries, help after three.
+  - Dialogue that changes with your earlier choices.
+  - Being struck off the register changes the till, the bus, the school
+    portal and your phone profile.
+
+IMPROVED
+  - New opening film, drawn live. No video file, so nothing to decode.
+  - The game is about half the size it was (10.5 MB to about 5 MB).
+  - School starts in autumn.
+
+FIXED
+  - Leaving a Quiet Hour while it was fading in could lock or crash the game.
+  - Leaving to the title during a conversation caused an error.
+  - An evening scene could skip a whole day if you arrived late.
+  - The date did not move on after a Quiet Hour.
+
+SAVES
+  - New save slots, separate from v17. Old saves are never written to.
+
+REMOVED FROM THIS BUILD, KEPT IN THE v17 ARCHIVE
+  - The Thirteenth Light film, the old chapters and the old mystery.
+
+M1  STABILITY BUILD OF v17 (legacy story)
+-----------------------------------------
+  - The two Quiet Hour and dialogue crash fixes, applied to the old game
+    with nothing else changed.

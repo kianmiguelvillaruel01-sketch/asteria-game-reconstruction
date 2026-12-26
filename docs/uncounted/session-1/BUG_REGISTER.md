@@ -1,0 +1,13 @@
+# Reconstruction bug register
+
+| ID | Build | Severity | Reproduction / evidence | Cause and status | Required regression |
+| --- | --- | --- | --- | --- | --- |
+| WB-B001 | historical v14 reports | Critical | User reported outdoor black screen and indoor cars. Current v17 source imports Weather. This session ran 22 representative transfers without failure. | Historical missing Weather import and stale traffic; not reproduced in available v17. Existing repair retained. | 20+ indoor/outdoor transfers, rendered pixels, rain and scene owners. |
+| WB-B002 | available v17, source finding | Critical | Begin Night Patrol, close the scene during fade/telegraph, let initialization resolve. Source has no token/liveness check after awaits. | Pending reproduction. Do not claim fixed until tested. | Close during both waits, retry, return to original map. |
+| WB-B003 | available v17, source finding | Major | Open Little Star Garden and enter the virtual garden; Computer.close calls scene cleanup before E.busy is set. | Pending reproduction / order check. | Garden entry/exit, interrupted dialogue, return to normal gameplay. |
+| WB-B004 | available v17, legacy | Moderate | Load Game > Prev Backup directly swaps current storage with prior save. | Confirmed source behavior, not corruption. Legacy kept for compatibility; new loader will validate before writes. | Failed new load leaves old keys identical; backup choice loads candidate. |
+| WB-B005 | available v17 / full spec | Moderate | Current quest flags and rooms encode the retired plot. New story must start at enrollment. | Architecture risk. Isolate new runtime and save schema. | Old story/save available separately, new story has no legacy f.main. |
+| WB-B006 | all available builds | Major, platform | No Android/JoiPlay hardware mounted. Browser tests use Chromium and touch emulation. | Platform verification blocked. No false compatibility claim. | Physical device smoke test required. |
+| WB-B007 | historical v14 | Minor | README v14 but internal report.js v13.0; v17 report.js says 17.0. | Confirmed documentation mismatch in old archive. Retain old bytes, identify both. | Version identity recorded in audit. |
+| WB-B008 | reconstruction, planned | Major if introduced | A new computer or modal could leave held input blocked or world ticking behind it. | Not yet introduced. One-owner design and explicit disposal. | Open/close every panel; no leaked key/pointer state. |
+| WB-B009 | reconstruction, planned | Critical if introduced | Old and new save keys could be conflated, or duplicate evidence rewards applied twice. | Not yet introduced. Separate namespace and receipts. | Old key snapshots equal; reward idempotent; missing clues recoverable. |

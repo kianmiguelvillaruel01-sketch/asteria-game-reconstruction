@@ -1,0 +1,321 @@
+ASTERIA INTERNATIONAL SCHOOL - UPDATE REPORTS
+=============================================
+
+v10.0 - From-scratch rebuild
+----------------------------
+New
+- 14-chapter story plus the Chapter 15 hook, with a guide arrow for every objective.
+- 40 maps: campus, town, harbour, manor, sewers, Old Halden and the chapel; 5-line bus network.
+- 43 named residents with schedules, bond ranks, gift tastes and mood lines.
+- Asteria OS phone (chat with replies, arcade, puzzles, transit, library, profile, backup).
+- 11 arcade games with 3 difficulties and rising levels; 6 story puzzles with hint and skip.
+- Quiet Hour stealth levels that keep getting harder, with score, ranks and a Night Patrol quick play.
+- Cafe, shops, jobs, wallet, hangouts, gifts; 3 save slots + auto save with .bak and Base64 export.
+- HD-2D rendering: lighting, shadows, water, grass, fog, weather, live grandfather clocks.
+- Original music-box album and sound effects synthesized with Web Audio (no audio files).
+
+Android / JoiPlay
+- JoiPlay pack is one self-contained index.html with a classic script (no ES modules, no network),
+  transpiled for old WebViews, so it also runs with JoiPlay's optional Crosswalk engine.
+- gamepad.json uses JoiPlay's own format: Z confirm, X back/menu, Shift run, P phone, V bike,
+  C ward, F torch, M menu, Q/E switch tabs.
+- keyboard_map.json documents the built-in keyboard map. It is deliberately NOT named keymap.json,
+  because JoiPlay reads a file of that name as its own controller remap in a different format.
+
+Fixed during inspection of this build
+- Running never used energy; breath had no effect on Quiet Hour speed.
+- Unlit Quiet Hour lanterns gave off light; some layouts could be unreachable (now validated).
+- Notes on floor grates and posts could never be read; counters did not open their shops.
+- Phone messages and dialogue could be swallowed after loading a save.
+- Arcade: held keys counted as repeated taps in Rhythm; one green lamp could be blinked for points
+  many times; breakout paddle edge gave near-flat shots; lantern gate hitbox did not match the art;
+  Wish swapped boards before the last pair was seen; B / Esc ended a game instead of pausing it.
+
+Developer notes
+- Source layout: src/js/{core,world,gameplay,narrative,ui}. Story beats are in
+  narrative/story_chapters.js; maps in world/map_data.js.
+- Debug menu: Pause > Settings > Debug mode (fast travel, god mode, noclip, unstick, build mode).
+- Rebuild the pack after code changes: node scripts/build-joiplay.mjs, then npm run build.
+
+v11.0 - Seasons, Weather, Living Traffic, Side Stories & Bug Sweep
+-----------------------------------------------------------------
+New
+- Four seasons (Spring / Summer / Autumn / Winter, 28 days each) with seasonal sky,
+  tinting, tree colours, snow cover, temperature and forecast in the HUD, Profile and Settings.
+- Six weather states including thunderstorms with lightning, thunder rumble, darkened
+  daylight, harder rain, coastal fog, blossom wind and snowfall. Deterministic daily forecast.
+- Living cars on Lantern Street, Station Plaza, Old Quarter and Old Halden House:
+  headlights and brake lights after dark, physical collision, yielding and stopping for
+  the player or crosswalk, and a gentle horn if you step right in front of one.
+- 4 split side-story branches (The Lantern Circle, The Carbon Copy, The Ward We Keep,
+  The Other Register) and 8 unlockable lore dossiers exploring the dark side of 1987.
+  Access from Pause > Side Stories & Lore, or the B / Bookmark key.
+- 24 configurable settings: Tap to Move toggle, season/weather override, clock pace,
+  living traffic, auto-save, bloom, ambient tint, shadows, indoor lighting, fog,
+  particles, surface effects, camera shake, CRT scanlines, HD-2D depth of field.
+- Two new event illustrations: the 1987 register and the storm over Halden.
+- JoiPlay B button mapped to Side Stories, plus key-code fallbacks for Android WebViews.
+
+Fixed
+- Submenu Back now closes only the submenu instead of jumping to the title menu.
+- Dialogue focus restored on pause overlay after closing a message window.
+- Manual weather and season overrides are saved and restored with save slots.
+- Weather, season and traffic settings persisted properly when changed via steppers.
+- Snow particle branch could reference an undefined local in some builds.
+- Car sprites drew twice and appeared on top of foreground objects; now y-sorted once.
+- Cars now stop the player physically instead of being walked through.
+- Replaced emoji glyphs in phone buttons with local pixel icons for old WebViews.
+- JoiPlay pack lowered to ES2016 with polyfills and no modern CSS layout features.
+
+v12.0 - Custom Font, World Expansion, More Games, More Music
+---------------------------------------------------------
+New
+- ASTERIA PIXEL: a bespoke 5x8 typeface drawn for this game and compiled into a real
+  TrueType file (scripts/build-font.py). It is used for the logo, chapter cards, HUD,
+  window titles, names, the phone and every in-world sign and plaque.
+- Five new districts, all connected by doors, paths and the bus network:
+  * Greenhill Cemetery and its chapel - the third row that is older than the gate.
+  * The Glasshouse - a Victorian greenhouse with a crate that has no label.
+  * Halden Museum - including the 1987 lantern photograph nobody has ever labelled.
+  * The Old Baths - closed since 1964, with water that still changes.
+  * Beacon Hill and the lighthouse - one light, not two.
+- Five new residents with their own schedules, voices, habits and secrets:
+  Sable Kestrel (museum), Ivo Strand (light keeper), Hattie Rook (gravedigger),
+  Bram Ivers (baths), Orla Fenn (glasshouse).
+- Six more arcade games (17 in total): Lantern Stack (tetris), Lantern Sweep
+  (minesweeper), Copper Pinball, Harbour Darts, Pier Fishing, Whack a Lantern.
+- Ten new music tracks, including the creepy ones: Something in the Corridor,
+  Under the Manor, Thirteen Bells, Hollow Lullaby, plus Harbour Lights, Morning Loaf,
+  Chapel Bells, Petals and Rain, The Storm Over Halden and Insert Token II.
+  New instruments: glass, bowed, choir and whispered noise.
+- A fifth side story (The Museum Case) and five new lore dossiers.
+- Every resident now has a unique voice, a habit you can learn, and one secret that
+  only a Close Friend is told. Secrets appear in the Friends page and the Phone.
+
+Fixed
+- Arcade canvas is now sized by hand so it fits tall and short screens.
+- Minesweeper had no frame update and could freeze; darts scored inside the draw call.
+- The archive now leads back to the museum, and every new district has a return path.
+- Glasshouse and baths spots moved out of solid tiles so the guide arrow can reach them.
+- Duplicate export warning in the engine bootstrap removed.
+
+v13.0 - Rules of the Road
+-------------------------
+CORRECTIONS to earlier reports (these were wrong when published)
+- v12 said the custom font was working. The file was invalid and browsers showed a fallback font.
+- v12 said signs used the new font. In-world signs and arcade text were broken into dashes.
+- v11 and v12 said the JoiPlay download was on the title screen. The button had been missing since v11.
+- v11 said cars followed the rules. They did not (see below).
+
+Cars (rewritten)
+- Cause: speed was stored in tiles per second with pixel-sized numbers (about 54 tiles a second), both
+  directions shared one lane, two routes crossed buildings, and each car was drawn once per car on screen.
+- New simulation: keep right, speed limit, safe following distance, traffic lights with a pedestrian button,
+  zebra crossings, clear crossings, bus stops, slower in rain, fog and snow, braking for anyone in the road.
+- Seven new vehicles with drivers, turning wheels, brake lights, headlight beams, spray and snow on the roof.
+- Lantern Street, Station Plaza and Old Halden have real roads with kerbs, lane lines and stop lines.
+  Cars no longer enter the pedestrian Old Quarter. Doors and bus stops never place you in the road.
+- Test: 4 simulated hours with a pedestrian who also jaywalks. 5,013 vehicles, 1,398 crossings: no speeding,
+  collisions, red lights run or wrong-way driving.
+
+New
+- Thirteen secrets, five of them hidden rooms with chests and notes. Hints: Pause > Secrets.
+- Errands: three a day on every notice board, with a guide arrow once the main story is complete.
+- Residents: Peg Dunmore, Idris Oyelaran, Noor Haddad, Mrs. Aldous (and Biscuit), Silas Crane.
+- A black cat with a daily timetable, a dog that follows his owner, pigeons and gulls that scatter.
+- Update Report on the title screen. Bug report (copyable error log) in Settings.
+- Seasons change trees and ground; snow settles on roofs. Temperature follows the hour and the weather.
+- Greenhill, the Glasshouse, Museum Square, Old Baths and Beacon Hill rebuilt; the lighthouse beam turns.
+
+Fixed
+- Lag: fog, light rays, rain and vignette merged into small buffers. About 1.7x faster in a like-for-like test.
+- Ambient tint off also muted the music. Clock pace labels were reversed. Weather: Off still rained.
+- Storms could appear during the lantern festival. Winter snow was a square mosaic. Autumn trees had an
+  orange rectangle on them. More than 18 particles could show in snow.
+- Insert Token II crashed when chosen on the radio. New music is now used in the world, not only the radio.
+- Lantern Sweep showed every hidden pin; Lantern Stack, Pinball, Darts, Fishing and Whack a Lantern rebuilt
+  with rising levels.
+- Residents described their own habits aloud in the third person. Secrets are now told once, as a scene.
+- Two district exits overlapped, and Greenhill was fenced shut apart from a gap at the map edge.
+
+v14.0 - Living World & Digital Horror
+-------------------------------------
+CRITICAL FIX (outdoor black screen / cars inside the house)
+- Cause: map_animations.js used Weather.wetness() without importing Weather. Leaving
+  hm2 for lane threw ReferenceError during render; Engine.load() caught it but did not
+  reset Traffic, so outdoor cars stayed active on the indoor map.
+- Fixed the import, added Traffic.init() + Critters.init() to the recovery path,
+  added a render proof before unlocking a transition, and a 9-second transition
+  watchdog (src/js/core/transition.js).
+
+New
+- Central scene / overlay lifecycle manager (src/js/core/scene.js) with unique owner
+  IDs, idempotent cleanup and a 10-point self-test in the Debug menu.
+- NPC awareness: line of sight, hearing, states, bounded 8-event memory, weather
+  gear (umbrella / raincoat), shelter seeking, crossing safety, blocking-path lines,
+  follow reactions, thunder/noise reactions, school bell and attendance.
+- Traffic reactions: braking, honking, varied driver speech bubbles, queuing,
+  weather speed limits, spawn safety, bus stops, recovery from stuck vehicles.
+- Weather: smooth rain ramps, wetness and lingering post-rain puddles, wet footsteps,
+  shelter-aware ambience, transition toasts.
+- Functional computers (library, classroom, staff, home, archive): browser, email,
+  school portal, files, calendar, journal, photos, settings — all working offline.
+- Little Star Garden: original 6-page website with staged anomalies, 3 clues,
+  progressive hints, code 1713, a playable virtual Star Garden (map sgar), and
+  real consequences in Halden (email, museum label, photo, journal).
+- Ghost fairness: grace periods, cooldown, telegraph, reduced-effects and relaxed
+  pressure settings.
+- Separate ambience volume slider and layered location-aware sound beds.
+
+Fixed
+- Missing Score/Chat imports in stargarden.js, missing Engine.pc() call, duplicate
+  journal key in Computer, self-test awaiting dialogue, non-finite audio guards,
+  tall prop interaction and exact spawn placement.
+
+See WORLD_BEYOND_MILESTONES.md and TEST_REPORT.md for scope and verification.
+
+v15.0 - One Game, Bug Fixes
+--------------------------
+ONE GAME, TWO FORMATS (no more "two games")
+- The game has ONE engine (src/js). The copy you play in a browser and the copy in
+  Asteria_Rebuilt_joiplay.zip are the same build of the same game; the zip copy is
+  additionally transpiled to ES2016 so old Android WebViews (JoiPlay) can run it.
+- There is exactly ONE game inside the zip: Asteria_Rebuilt_joiplay/index.html,
+  opened by JoiPlay as the executable. gamepad.json is the JoiPlay pad config,
+  keyboard_map.json is documentation, and save/ holds backup notes.
+- Regenerate everything with: node scripts/build-joiplay.mjs && npm run build
+
+FIXED: cars appearing inside the house after walking out the door
+- Cause: a missing Weather import in map_animations.js threw while rendering the
+  outdoor scene, and the load() recovery path could leave the street traffic
+  system active on the indoor map (v14 finding, now guarded twice more).
+- Traffic is now also never drawn on any indoor map, whatever the state.
+
+FIXED: Quiet Hour could freeze at level start
+- Entity think() used an undefined variable (F, the ghost-pressure multiplier).
+  The first entity thought threw, Engine.busy stayed on, and the player could
+  never move. F is now defined and also scales the sight range.
+- A similar truncated line (n === 'clock' handler) was repaired.
+
+v15.1 - Single JoiPlay Build + Protagonist Carry-Over
+----------------------------------------------------
+ONE GAME (no duplicate)
+- The project now builds ONE game file. dist/index.html and
+  Asteria_Rebuilt_joiplay/index.html are the same bytes: a single self-contained
+  classic-script HTML (ES2016, no ES modules, no network calls), playable in any
+  browser AND in JoiPlay.
+- Removed the extra embedded copy of the game from the web shell, so a downloaded
+  zip can no longer contain a different (older) build of the game.
+- The zip contains exactly: index.html (the game), gamepad.json (JoiPlay pad),
+  keyboard_map.json, icon.png, title_bg.jpg, UPDATE_REPORTS.txt, save/README.txt.
+- Rebuild everything with: npm run build && node scripts/build-joiplay.mjs
+
+FIXED: freezing while walking in the Night Hour
+- Entity AI used an undefined ghost-pressure variable, so the first entity thought
+  threw every frame; on some paths Engine.busy stayed on and the player could not
+  move. The variable is now defined and also scales entity sight range.
+- A truncated line (grandfather-clock interaction) was repaired.
+- Verified by walking ten tiles across a Night Hour level and finishing it.
+
+NEW: your protagonist carries into the Night Hour
+- Night Patrol now uses the name and look from the save shown on the main menu
+  (Continue line). The menu item reads "Night Patrol <Name> · Best Lv N".
+- The confirm dialog says which slot it is borrowing the protagonist from.
+- Night Patrol still never writes to that save.
+
+v16.0 - Rush Hour & the Bell Thread
+------------------------------------
+Title screen
+- Exit Game asks first. Confirming stops the game loop, music and ambience.
+  Standalone hosts can close the window; ordinary tabs and embedded browsers
+  get a stopped screen with a Return to title button.
+- Restored the saved student's name on Continue and Night Patrol. Added
+  sound and fullscreen shortcuts. Play in portrait or landscape.
+- The version number opens these notes in game. On the web, the JoiPlay
+  link offers separate downloads for the game and the editable source.
+
+Halden traffic
+- Fixed a speech-rendering bug: cars had lines but the actor overlay never
+  read them. The new bubbles point to the driver's seat, even in the rain.
+- All seven vehicle kinds react to a roadblock. A warning and honk give
+  way to an impatient queue and, after nine seconds stopped, angry swearing.
+  Settings > Strong language in traffic switches to clean shouts.
+- Driver voices use a local English voice when available. Devices without
+  one use synthesized arcade shouts. Turn them off in Settings > Sound.
+- Signals, bus stops, other pedestrians and waiting at the kerb do not
+  count as player obstruction. Walking away clears the queue's frustration.
+- Fixed the off-screen queue gap and the units for nearby residents hearing
+  the horn. Bikes now turn their spokes, pedals and tread only while moving.
+
+Arcade
+- 20 cabinets. Moth Maze is an original garden chase with a flower-powered
+  moth and owls. Comet Guard is a wave shooter. Street Dash is a timed
+  crossing with your student and Halden vehicles. All use the same arcade
+  controls, difficulty, high scores, levels and lives.
+- Chess offers Queen, Rook, Bishop and Knight on the last rank, including
+  captures. Cancel without committing. The computer considers all four
+  choices too. Try the unranked Practice promotion endgame for a quick test.
+
+Chapter 15: Rooms That Still Forget
+- Continue the old post-credits save at the chapel altar. Take the red thread
+  to Class 2-B, Bluebell Laundry and the Historical Wing. Return to Claire.
+- New turn-based ward encounters: Spark, Ward, Echo and Mend. No time limit.
+  Watch the next hit. Retreat to retry the same objective without losing gear.
+  Rehearse any encounter under Pause > Quiet Hour > Ward practice.
+- Earn the Bell Thread for an extra charge and ten flashlight power per
+  cast in the Quiet Hour. Updated chat, journals and the free-time ending.
+- Save keys, backup slots, phone export and existing arcade records are kept.
+
+v17.0 - The Thirteenth Light
+---------------------------
+TITLE AND OPENING FILM
+- Repainted Halden at dusk. The sea ripples, highlights slide across the water,
+  the lighthouse beams rotate, cherry branches and a red scarf move with the
+  wind, and paper lanterns rise past the school. The harbor runs live, rather
+  than repeating a GIF. It pauses when covered or hidden. Battery saver lowers
+  its render cost. Settings > Animated harbor turns the motion off.
+- An original 26-second, eight-scene opening with a newly synthesized score:
+  ride into Halden, attend the lantern festival, see what Tam's camera caught,
+  then watch the clock stop. Includes a Canvas fallback for old video decoders.
+- Watch on first launch after nine idle seconds or at first enrollment. Replay
+  via Opening Film, or choose Every launch / Manual only in Settings. Seek,
+  pause, mute or skip. The web download menu also offers the MP4 separately.
+
+LOADING
+- Continue, slot loads and loading an imported save share the staged path.
+  Check the slot and coordinates, spread terrain and prop work over frames,
+  place residents and vehicles, and prove the map renders before handing back
+  input. Input is blocked during the transition, not after it.
+- Unknown maps and unusable coordinates fall back to home. Failed loads offer
+  a previous backup when one is available. Recovery avoids writing the failed
+  save over an existing slot. The old slot and .bak key names are unchanged.
+
+ASTERIA OS
+- Fixed the app/shortcut selector collision that shrank an entire desktop app
+  to the width of a single icon. Larger text, centered workspaces, galleries,
+  readable documents, a dedicated archive terminal and keyboard navigation.
+- Fixed broken setting labels and +/- buttons, guestbook signature, garden
+  clues, individual lock digits and browser Back / Forward / Leave site.
+  Journal accepts typed notes. Notes, email reads and gallery rewards persist.
+
+OPTIONAL POSTGAME CASE: SECOND EXPOSURE
+- The previous roadmap suggested more ward encounters. After Chapter 15 open
+  Tam's email or second-exposure.neg in Files at home or in Old Town Archive.
+  Beat the Pale One to develop a new photo and earn a journal note, a message
+  and 250 points once. The fourth trial is also in unranked Ward practice.
+
+QUIET HOUR
+- Distinct Hollow, Listener, Pale One and Bell Warden close-ups, a synthesized
+  multilayer wail, lens distortion, tracking tears and time-locked image skips.
+  The effect stutters, not the game. The actual chase pauses during contact.
+- Settings > Quiet Hour: choose Full, Mild or Off, change scream volume,
+  disable glitches or select a voluntary preview. No scream in Mild or Off.
+  Device reduced motion limits Full to Mild. The preview does not cause damage.
+
+REMAINING / UNVERIFIED
+- Physical Android/JoiPlay speed, sound and decoder support need a device test.
+  Some browsers only allow muted autoplay until the first tap. Actual load
+  time depends on device performance and the size of the destination map.
+- Later roadmap ideas (expanded magic, other worlds, time or space travel,
+  additional biomes and NG+) are not part of this release. No Chapter 16 is
+  claimed. The original fifteen chapters and free time remain available.

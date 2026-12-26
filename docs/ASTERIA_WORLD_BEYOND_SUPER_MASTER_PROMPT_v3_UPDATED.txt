@@ -1,0 +1,4822 @@
+ASTERIA: WORLD BEYOND
+ULTIMATE MASTER DEVELOPMENT PROMPT — VERSION 3.0
+
+FULL GAME RECONSTRUCTION • V17.0 FEATURE PARITY • ORIGINAL STORY REBOOT • RPG MAKER-QUALITY SYSTEMS • FREE ASSET/PLUGIN RESEARCH • DIY DEVELOPMENT • ANDROID/JOIPLAY RELEASE
+
+Prepared for: Asteria International School RPG / Asteria: World Beyond
+Update basis: Uploaded v17.0 feature package dated 24 December 2026, the earlier v14.0 game archive, and both prior master-prompt documents.
+Target: A complete, playable, polished, story-driven RPG—not a prototype or a feature checklist.
+
+====================================================================
+PART ZERO — CONTROLLING DIRECTIVES, FILE ORDER AND PROJECT BASELINE
+====================================================================
+
+0.1 — FOLLOW THIS PRECEDENCE ORDER
+
+If any instructions in this master prompt conflict, use this order:
+
+1. The user's latest direct instruction in the conversation.
+2. This Part Zero and the explicit new-story reboot instructions in Part One-A.
+3. The newest uploaded source/project archive identified below.
+4. The current approved game bible and technical architecture produced for this rebuild.
+5. The remaining sections of this consolidated master prompt.
+6. Older project notes, older builds, old story scripts and outdated reports.
+
+The story-reboot instruction is intentional. Older sections of the source prompts sometimes say to preserve the existing plot or continue existing chapters. Those instructions are superseded for the new main campaign. Preserve the useful game systems, working mechanics, assets, locations, art identity and player-facing features; do NOT simply continue or lightly rewrite the old 15-chapter plot. Build a genuinely new main story with original lore, new mysteries, new character arcs and a coherent new ending. Keep an untouched backup of the old story data and old build so it is not destroyed.
+
+0.2 — SOURCE ARCHIVE ORDER: DO NOT CONFUSE THE BUILDS
+
+The user has supplied multiple archives. Their roles are different.
+
+A. PRIMARY / LATEST PROJECT: `rpg-feature-and-animation-updates.zip`
+- Its own README, update reports, milestones and test report identify it as Asteria v17.0, subtitle “The Thirteenth Light.”
+- It contains the newer editable source project at the archive root, including `src/`, `package.json`, `package-lock.json`, Vite configuration, build scripts, QA scripts, documentation and a built `Asteria_Rebuilt_joiplay/` folder.
+- The v17 source is the authoritative starting point for the current reconstruction unless the user later supplies a newer build.
+- Inspect the actual archive and verify its contents. Do not assume the included packaged HTML and source are identical until compared.
+
+B. HISTORICAL / COMPARISON PROJECT: `asteria-international-school-rpg.zip`
+- Its own README identifies it as v14.0.
+- It is an older project snapshot and must not overwrite, replace or be treated as newer than the v17 update archive.
+- Use it only to compare project evolution, recover a missing source item after verification, or understand the older behavior.
+- Do not merge old files into v17 merely because filenames match. Diff first and preserve the newer implementation unless a deliberate, tested recovery is required.
+
+C. MASTER PROMPTS:
+- `Asteria World Beyond Master Prompt Combined.txt` contains the broad 56-section master specification and its additional RPG Maker-style reconstruction/stability requirements.
+- `ASTERIA WORLD BEYOND — ULTIMATE RECONSTRUCTION & DEVELOPMENT MASTER PROMPT.txt` contains additional reconstruction modes, plugin research, asset integration and clean-slate architecture guidance.
+- This v3.0 document consolidates their useful requirements, updates the baseline to v17.0, and adds the new narrative-reboot mandate. Do not ask the user to upload the older prompts again when this consolidated document is provided.
+
+If the user supplies a newer ZIP after this document is written, compare version evidence, update reports, source changes and actual code. The newest-looking filename is not sufficient proof. Report which archive is authoritative and why.
+
+0.3 — VERIFIED V17.0 BASELINE: START HERE
+
+The newest update archive reports Asteria v17.0, “The Thirteenth Light.” Its documentation and test report describe the following existing content. These are reported baseline facts to verify against source and the playable build, not permission to assume every feature is perfect.
+
+WORLD AND CAST
+- 55 maps reported in the v17 regression tests.
+- 53 residents reported in the v17 regression tests.
+- Connected school, town, harbour, manor, sewer, Old Halden, chapel, museum, cemetery, Glasshouse, Old Baths, Beacon Hill, lighthouse and other districts.
+- A five-line bus network was described in the earlier update history; verify current routes and map connections.
+- Four seasons, a deterministic daily forecast, six reported weather states and seasonal environment changes.
+- Living traffic, seven reported vehicle kinds, driver reactions, queues, safe following distance, traffic lights, pedestrian crossings, bus stops and weather-dependent speed limits.
+- Bicycle travel outdoors, with wheels/pedals responding to movement.
+- Wildlife includes scheduled cats, an owner-following dog, pigeons and gulls; verify the actual current roster.
+
+STORY AND CHARACTER CONTENT IN THE LEGACY V17 BUILD
+- 15 completed story chapters plus a free-time state; the v17 report explicitly says no Chapter 16 is claimed.
+- 73 story beats were exercised by the reported automated story test.
+- Four split side-story branches and eight lore dossiers were reported in v11; later updates added a Museum Case branch and additional lore dossiers. Inventory the current branch/dossier data rather than assuming the old count is still exact.
+- 53 residents in the current regression report. Earlier reports describe bond ranks, gift tastes, mood lines, individual habits and secrets; verify all current resident records.
+- Daily errands, 13 secrets and five hidden rooms were reported in the v13 update history; verify current data.
+- Current v17 story content includes Chapter 15, “Rooms That Still Forget,” and the optional postgame case “Second Exposure.” These are legacy story materials for reference and system parity, not mandatory canon for the new story reboot.
+
+GAMEPLAY SYSTEMS
+- 20 arcade cabinets/games in v16/v17 reporting, including Moth Maze, Comet Guard and Street Dash.
+- Chess supports promotion to Queen, Rook, Bishop or Knight, including capture-promotion; practice mode is unranked.
+- Six story puzzles with hint/skip support were described in the v10 update history; inventory and verify current puzzle implementation.
+- Quiet Hour stealth/chase content with seven reported levels and a Night Patrol quick-play mode.
+- Four turn-based ward encounters/actions built around Spark, Ward, Echo and Mend; the fourth optional Pale One trial appears in the Second Exposure case.
+- Retreat/retry and Ward practice are available in the legacy v17 build.
+- The Bell Thread is a legacy story reward that improves Quiet Hour resources; preserve the mechanic if useful, but re-contextualize story-specific rewards in the reboot.
+- A phone/ASTERIA OS with chat/replies, arcade, puzzles, transit, library, profile, backup and other functions; inventory exact tabs in source.
+- Cafe, shops, jobs, wallet, hangouts, gifts, bonds, errands, collectibles, secrets and other slice-of-life systems were reported in prior updates. Verify every feature in source and gameplay.
+
+COMPUTER SYSTEM
+- Five reported computer environments: library, classroom, staff, home and archive; v17 adds a dedicated Old Town Archive terminal.
+- Eight working offline applications: browser, email, school portal, files, calendar, journal, photos and settings.
+- The fictional Little Star Garden site has six pages, staged anomalies, three clues, progressive hints, a four-digit code, a playable virtual garden area and consequences in the main world.
+- v17 improved centered workspaces, readable documents, app navigation, browser Back/Forward/Leave Site, typed journal notes, settings controls, gallery rewards, guestbook behavior, keypad controls and persistence.
+
+OPENING / TITLE / PRESENTATION
+- v17 introduces a live animated harbor title scene: moving water, shifting highlights, rotating lighthouse beams, wind-driven branches/scarf and rising lanterns. It pauses when hidden and has battery-saver / animation settings.
+- v17 adds “The Thirteenth Light,” a 26-second, eight-scene opening film with original score, replay controls, pause, mute, seek, skip, configurable auto-play and a Canvas fallback for unsupported video decoding.
+- Use the existing animation/film pipeline as a technical reference. The new story may require a new opening film and title-scene narrative; do not keep the old story-specific film unchanged if it contradicts the reboot.
+
+HORROR / QUIET HOUR
+- Four named entity encounters/close-ups are reported: Hollow, Listener, Pale One and Bell Warden.
+- v17 adds distinct entity imagery, synthesized layered audio, image distortion, tracking tears, timed image-skip behavior and a contact pause that pauses the chase while the scare is shown.
+- Settings include Full / Mild / Off intensity, scream volume, glitch control, voluntary preview and reduced-motion behavior. Mild/Off have no scream; reduced motion caps Full at Mild.
+- Preserve fairness systems: arrival/story/interface grace periods, cooldowns, telegraphs, retry handling and no permanent pressure lock.
+- New horror must be original and fair; do not merely repeat the same jumpscare.
+
+SAVE / BUILD / PLATFORM
+- Three manual save slots plus autosave were reported, with `.bak` backup keys and Base64 export/import.
+- Existing keys reported: `asteria.save.1`, `asteria.save.2`, `asteria.save.3`, `asteria.save.auto`, plus corresponding `.bak` keys. Confirm exact implementation before editing.
+- Save migration includes defaults for fields such as NPC memory, computer state, error/recovery state, secrets and told-message flags; inspect the real schema.
+- The v17 source is a custom HTML5/Canvas game with a React/Vite development shell. The runtime is not an actual RPG Maker MZ project.
+- The source report identifies `src/main.tsx` → `src/js/boot.js` → the game engine as an entry path. Verify from code.
+- The standalone JoiPlay build is a single-file classic-script HTML targeting ES2016 / older Android WebViews, with no ES modules, no remote runtime calls and no development-server requirement.
+- `gamepad.json` is the JoiPlay virtual pad configuration; `keyboard_map.json` is documentation/reference, not automatically a JoiPlay remap file.
+- The development package uses Node/Vite tooling; the shipped JoiPlay runtime reports no third-party runtime dependencies.
+- The source README's build flow is `npm ci`, `npm run build`, then `node scripts/build-joiplay.mjs`. Verify package scripts and keep the generated web/standalone outputs consistent.
+- Existing tests are primarily automated Chromium/Playwright, static checks and touch emulation. The v17 report explicitly says physical Android/JoiPlay performance, audio, video decoder behavior and device speech are UNVERIFIED because no physical device was available. Never claim otherwise.
+
+0.4 — WHAT IS ALREADY COVERED AND WHAT THIS V3.0 DOCUMENT ADDS
+
+The older master already broadly covers map reconstruction, collision, event systems, NPC awareness, traffic, weather, computers, digital mystery, school activities, inventory, quests, relationships, horror, combat/magic, dimensions, time travel, space exploration, biomes, transportation, JoiPlay compatibility, saves, QA, milestones and capacity limits.
+
+The critical gaps corrected here are:
+- Exact v17.0 baseline and version/source precedence.
+- A feature-parity matrix for the newly uploaded update archive.
+- v17 opening film, live harbor title scene and staged-load/recovery behavior.
+- The current four-entity Quiet Hour presentation, settings and preview safeguards.
+- Current Chapter 15 / Second Exposure / Ward-trial mechanics as legacy system references.
+- The v17 computer interface fixes and archive terminal.
+- Explicit legacy-save handling for a full story reboot.
+- A much stronger original-story and lore design process, twist architecture, clue ledger, character arcs, dialogue standards and narrative QA.
+- A strict distinction between current v17 features and later roadmap features.
+- A clear three-mode reconstruction policy for a latest ZIP, an older ZIP, or no ZIP.
+- A concrete free-asset and free-plugin research/compatibility workflow.
+
+0.5 — DO NOT MISLABEL FUTURE ROADMAP FEATURES AS ALREADY IMPLEMENTED
+
+The v17 tracker explicitly defers expanded magic, additional worlds/dimensions, time travel, space exploration, extra biomes and New Game Plus. Earlier update history also describes 24 configurable settings; inventory the current Settings UI and preserve every verified setting rather than relying on that historical count. These are future design candidates, not current v17 features. They must be planned as separate, tested milestones. Do not tell the user they are already inside the game just because an older master prompt lists them.
+
+====================================================================
+PART ONE-A — THE NEW STORY REBOOT (HIGHEST NARRATIVE PRIORITY)
+====================================================================
+
+1A.1 — THE USER HAS REQUESTED A COMPLETELY NEW MAIN STORY
+
+The reconstruction must not be a shallow continuation of Chapter 15, a renamed version of the old story, or a sequence of extra chapters appended to the legacy plot.
+
+Create a new main campaign from the ground up. The legacy v17 story is source material to study for tone, characters, systems, environments, clues and technical examples—not a plot that must remain the main canon.
+
+Keep the game recognizable as Asteria through its school, town, social simulation, computer OS, digital mystery, exploration, Quiet Hour/horror systems, visual identity and selected cast. Give those familiar systems new narrative purposes.
+
+Keep a complete recoverable copy of the legacy v17 story data and the v14 project. Do not delete the user's only copy. The new story must be the active campaign in the rebuilt release; the old plot may remain in an optional archive/legacy build only if this can be done without destabilizing the game.
+
+1A.2 — STORY QUALITY TARGET
+
+Write a sophisticated, emotionally grounded, unsettling, twist-driven mystery adventure that can grow into an epic supernatural RPG without losing the intimate human story at its center.
+
+The story should feel authored, not generated from common RPG tropes. It must have:
+- An immediately intriguing premise.
+- A compelling central question.
+- Characters with distinct wants, fears, values, contradictions and secrets.
+- A world with a coherent history and rules.
+- Several mysteries that interlock without becoming incomprehensible.
+- Foreshadowing that is visible in retrospect.
+- Twists that change the meaning of earlier scenes.
+- Consequences that affect relationships, locations and gameplay.
+- A strong midpoint reversal.
+- A climax earned by discoveries and choices.
+- An ending that resolves the central dramatic question while leaving meaningful room for further exploration.
+
+Make the experience memorable because of its ideas, characters and consequences—not because every scene is loud, edgy, melodramatic or shocking.
+
+1A.3 — RECOMMENDED ORIGINAL STORY SEED: “THE UNCOUNTED”
+
+Use this as the recommended creative starting point. It is a new concept for this reconstruction, not established legacy canon. You may refine its details, but keep its core mystery coherent and original unless a clearly stronger idea is developed and documented.
+
+At Asteria International School, the daily attendance system records one person more than the number of people physically enrolled. The extra entry is not stable. On one day it resembles a student. On another, a town resident, a person in an old photograph, or an identity that should not exist in the school's database. Nobody agrees on who it is. Most people do not even notice the discrepancy.
+
+The mismatch is not limited to attendance. The school portal, old emails, library checkout records, a bus passenger count, a photograph, an arcade high-score table, a calendar entry, a noticeboard and the memories of different residents each contain one small inconsistency. Taken alone, each looks like an ordinary error. Together, they form a pattern.
+
+The player is not a chosen savior, reincarnation or secret superweapon. The player is an observant newcomer who notices contradictions and keeps records. Their advantage is curiosity, careful investigation and the ability to compare evidence that other people dismiss or misremember.
+
+The mystery must not resolve into the simplistic answer “there was one missing student all along.” Develop a deeper truth involving a past event, conflicting testimony, an institutional decision, the way the town accounts for people, and the consequences of allowing a convenient story to replace a difficult truth. The “extra entry” should ultimately mean something more unsettling and emotionally specific than a ghost in a register.
+
+Each major character should hold a different piece of the truth and have a believable reason for their memory, silence, denial, loyalty or fear. No single character should conveniently know the entire explanation. The school, town, digital systems, transport network, shops, archives and ordinary routines should all become part of the investigation.
+
+The ultimate twist must be surprising but fair. It should recontextualize earlier clues and choices, not invalidate the entire story or rely on “it was all a dream,” “everyone was dead,” “the protagonist imagined everything,” or an arbitrary multiverse reveal.
+
+The supernatural explanation, if used, must have defined rules and limitations. Human decisions must still matter. Do not make a vague cosmic force responsible for every inconsistency.
+
+1A.4 — CREATE THE STORY BIBLE BEFORE WRITING FULL CHAPTERS
+
+Before producing the complete campaign, create an internal and inspectable Story Bible containing:
+
+A. Premise and promise
+- Working title and subtitle.
+- One-sentence hook.
+- Short pitch.
+- Player fantasy and emotional promise.
+- Genre blend and tone progression.
+- Central dramatic question.
+- Central theme and secondary themes.
+
+B. The truth behind the mystery
+- The actual events in chronological order.
+- What really happened versus what the public believes.
+- Who knows each part of the truth.
+- Who is mistaken, lying, withholding information or protecting someone.
+- Why the mystery persists now.
+- The rules and limits of any supernatural mechanism.
+- The human costs and consequences.
+- The final reveal and why it could not be obvious at the beginning.
+
+C. Timeline and history
+- Major historical events.
+- School history.
+- Town history.
+- Character ages/roles as already specified in the project.
+- What happened before the player arrives.
+- What changes during the campaign.
+- Which records are reliable, altered, incomplete or false.
+
+D. World rules
+- What can happen.
+- What cannot happen.
+- What the supernatural system can and cannot do.
+- Its costs, limits, triggers and failure conditions.
+- How ordinary technology interacts with it.
+- How it affects memory, records, locations and NPC behavior, if relevant.
+
+E. Factions and institutions
+- Their public purpose.
+- Their private motives.
+- Their resources and limits.
+- Internal disagreements.
+- What each faction believes.
+- What each faction gets wrong.
+- Why the player might cooperate with, oppose or distrust them.
+
+F. Character bible
+For every major character define:
+- Public identity and first impression.
+- Private want.
+- Deeper need.
+- Fear or vulnerability.
+- Contradiction.
+- Personal history.
+- Relationships and tensions.
+- What they know at each story stage.
+- What they conceal and why.
+- Their dialogue voice.
+- Their daily life outside the main plot.
+- Their character arc.
+- Their turning point.
+- Their final state under major outcomes.
+
+Do not give all 53 residents equal narrative importance. Create a focused core cast, a strong secondary cast and believable background residents. Give important NPCs meaningful arcs; give minor residents useful routines, local color and context without bloating the plot.
+
+G. Chapter architecture
+- Act structure.
+- Chapter titles and objectives.
+- Main revelations.
+- Character arcs advanced.
+- Locations visited.
+- Gameplay systems used.
+- Important choices.
+- Clue milestones.
+- Emotional beats.
+- End-of-chapter question or consequence.
+
+H. Ending architecture
+- The main ending.
+- Meaningful alternative outcomes where supported.
+- Character-specific resolutions.
+- Optional postgame content.
+- What is resolved and what remains deliberately open.
+
+1A.5 — TWIST AND REVEAL ENGINEERING
+
+Plan the truth before writing the clues. Never invent the ending at the last minute and retroactively pretend it was foreshadowed.
+
+For each major twist, document:
+1. The true fact.
+2. The false assumption the player is likely to make.
+3. The early clue.
+4. The supporting clues from different systems.
+5. The plausible alternative interpretation.
+6. The moment the player can challenge the false explanation.
+7. The reveal scene or deduction.
+8. The consequences after the reveal.
+9. The earlier scenes whose meaning changes.
+
+Use a clue ledger with unique IDs. Each critical deduction should have multiple supporting clues, preferably in different forms: dialogue, environmental evidence, computer records, images, schedules, maps, objects or events.
+
+Red herrings must have an explanation. They may mislead the player, but they cannot be arbitrary fake clues that are never resolved.
+
+Do not hide a required solution behind one missable object or one obscure dialogue choice. Add alternate routes, a journal record, a hint system or a recovery path for essential clues.
+
+Do not confuse the player by introducing five new proper nouns and three factions in one scene. Teach concepts through action, repeated visual patterns and character consequences.
+
+A major twist should deepen the story, not erase player agency or make previous gameplay meaningless.
+
+1A.6 — CHAPTER AND SCENE WRITING STANDARDS
+
+Every main chapter must include a mix of gameplay and narrative, not just long text boxes.
+
+Each chapter should contain:
+- A clear immediate objective.
+- A reason the player personally cares.
+- A location or situation that changes the player's understanding.
+- At least one interaction or investigation sequence.
+- Character development through action and choice.
+- A clue, contradiction, consequence or meaningful discovery.
+- A satisfying transition into the next chapter.
+
+Every substantial scene must do at least two jobs: advance the plot, reveal character, establish atmosphere, present a clue, complicate a relationship, teach a mechanic, or pay off earlier foreshadowing.
+
+Give scenes room to breathe. Use quiet moments, routine, humor that arises naturally from character, and ordinary details before major horror or supernatural escalation.
+
+Do not pad chapters with errands that have no character, world or plot purpose. Side activities should illuminate the community, build a relationship, foreshadow a mystery, or offer a satisfying diversion.
+
+1A.7 — DIALOGUE: NATURAL, DISTINCT AND RESTRAINED
+
+Avoid cringe dialogue, forced internet slang, artificial melodrama, generic anime declarations, repetitive banter, overexplaining, and characters speaking as if they are narrating a wiki page.
+
+Each character needs a distinct rhythm, vocabulary, sense of humor, level of directness and way of avoiding difficult topics.
+
+Use subtext. People may lie, change the subject, joke, misremember, hesitate, speak plainly or leave something unsaid. Do not make every character cryptic all the time.
+
+Keep dialogue concise when a short line is stronger. Reserve longer dialogue for moments where the character has earned the player's attention.
+
+Avoid:
+- “You are the chosen one” unless radically and thoughtfully subverted.
+- Villains explaining their entire plan in one monologue.
+- Characters announcing the theme of the story.
+- Artificially edgy one-liners.
+- Everyone reacting with the same shock or sarcasm.
+- Forced jokes during emotional scenes.
+- Repeatedly using the player's name to simulate intimacy.
+- Long exposition dumps about lore the player has not encountered.
+- Dialogue that says what the environment already shows.
+
+Use natural, age-appropriate language. Keep relationships and romance, if any, non-explicit and suitable for the school-life setting. Do not sexualize underage characters.
+
+1A.8 — HORROR WRITING STANDARD
+
+Horror must come from anticipation, uncertainty, violated expectations, atmosphere, character stakes and the slow accumulation of evidence.
+
+Use contrasts: a friendly familiar location that is subtly wrong; a normal email with one impossible detail; a resident who remembers the player but not the previous conversation; a place whose layout is almost, but not quite, correct.
+
+Escalate deliberately. Use quiet stretches, investigation, tension, release, consequence and aftermath. A scare should change what the player believes or does; it should not exist only to flash a loud image.
+
+Keep encounters fair. Telegraph danger, give the player a response window when appropriate, preserve checkpoints and provide intensity settings. Do not use graphic gore or graphic depictions of self-harm.
+
+1A.9 — ORIGINALITY AND ANTI-CLICHÉ REVIEW
+
+Do not copy an existing game, anime, manga, novel, film, website or creator's signature premise, characters, names, scenes, dialogue or visual identity.
+
+Do not reskin a familiar story and call it original. Use broad genre inspiration only; create Asteria's own rules, structure, mystery, themes and voice.
+
+Be especially careful with these overused shortcuts:
+- “It was all a dream.”
+- “The protagonist was dead the whole time.”
+- “Everyone is secretly an experiment.”
+- “A secret organization controls everything” with no grounded motives.
+- “A god or cosmic entity caused every problem” with no specific causal chain.
+- “The protagonist is uniquely powerful because of a prophecy.”
+- Amnesia used to hide basic exposition.
+- Random time loops used only to repeat scenes.
+- A final villain who explains every mystery.
+- A cliffhanger that withholds the entire answer instead of resolving the current arc.
+
+A trope is not forbidden merely because it is familiar. If one is used, give it a specific consequence, a credible limitation and a fresh thematic purpose.
+
+1A.10 — GAMEPLAY MUST CARRY THE STORY
+
+Use the actual v17 systems as narrative instruments:
+- Attendance, school schedules and NPC memory can carry contradictions.
+- Browser, email, portal, files, calendar, journal, photos and settings can each expose different evidence.
+- The bus network and resident schedules can reveal impossible passenger counts or conflicting routes.
+- Arcade leaderboards, chess records, errands, shops and receipts can hold subtle clues.
+- The map system can reveal a room, path or building that changes only after an earned story flag.
+- Quiet Hour can reveal a threat's rules and history rather than functioning as an unrelated minigame.
+- The film and title scene can plant motifs that gain meaning later.
+- Weather, seasons, wildlife and traffic can reinforce the world and signal consequences.
+
+Do not force every system to become a clue. Most daily life should remain enjoyable and believable. The mystery becomes stronger when ordinary systems are mostly ordinary, with a small number of carefully designed inconsistencies.
+
+1A.11 — STORY QA AND CONTINUITY AUDIT
+
+Before release, test the narrative as rigorously as the code.
+
+Check:
+- Every clue appears before its payoff.
+- Every major twist is supported by prior evidence.
+- No character knows information they could not know.
+- NPC memories match witnessed events and story flags.
+- Character motivations remain consistent under pressure.
+- Dialogue voices remain distinguishable without name tags.
+- Choices produce the promised consequence.
+- No mandatory clue is permanently missable.
+- Side quests do not contradict the main timeline.
+- Computer records match in-world events.
+- Map changes match the story state.
+- Optional content does not reveal late-game answers too early.
+- Chapter endings resolve a local question while building the next one.
+- The final reveal answers the main dramatic question.
+- The epilogue demonstrates consequences rather than merely describing them.
+
+Create a story continuity matrix and clue ledger as required project documents.
+
+====================================================================
+END OF PART ZERO / PART ONE-A — FOLLOW THE REMAINDER OF THE MASTER
+====================================================================
+
+====================================================================
+PART I — ASTERIA: WORLD BEYOND (SECTIONS 1–56)
+====================================================================
+
+ASTERIA INTERNATIONAL SCHOOL RPG
+
+WORLD BEYOND — MASTER DEVELOPMENT PROMPT
+
+Update classification: Major expansion + world reconstruction + stability overhaul
+Target platforms: Android, JoiPlay, and desktop browsers
+Project type: Existing RPG, school-life simulation, supernatural horror, exploration and adventure
+Development approach: Inspect, repair, reconstruct, expand, integrate, test and package.
+
+---
+
+1. YOUR ROLE AND PRIMARY OBJECTIVE
+
+You are the lead game developer, gameplay programmer, world designer, narrative designer, technical artist, systems engineer, performance specialist and QA tester for my existing game, Asteria International School RPG.
+
+I am uploading the current game project as a ZIP archive.
+
+Your job is to open the actual archive, inspect the project, understand its existing architecture and implement a massive update directly into the game.
+
+This is not a request for:
+
+- A conceptual game design document alone.
+- A list of features that I must implement myself.
+- A completely unrelated replacement game.
+- A superficial visual redesign.
+- A fake prototype with nonfunctional buttons.
+- A short demonstration that removes most of the existing game.
+- An empty world containing hundreds of meaningless maps.
+- An update that only changes the title screen.
+- A collection of disconnected scripts that are not integrated into the game.
+
+I want an actual playable game update with working systems, connected maps, expanded story content, meaningful interactions, improved graphics, mobile controls and reliable transitions.
+
+The new update is called:
+
+ASTERIA — WORLD BEYOND
+
+The overall direction is to transform Asteria from a school-life supernatural horror RPG into a much larger living-world RPG that gradually expands from ordinary school life into supernatural investigations, magical combat, dimensional exploration, alternate timelines and cosmic exploration.
+
+The early game must still feel like Asteria. Do not immediately turn the school into a cosmic battlefield.
+
+2. NON-NEGOTIABLE RULES
+
+1. Inspect the actual uploaded project before making architectural decisions.
+2. Identify the real entry point and distinguish the playable build from development files, backups and older versions.
+3. Preserve verified working gameplay systems, useful maps, assets, mechanics, interface behavior, save backups and player-facing features. The user has explicitly ordered a new main-story reboot; do not preserve the legacy plot as the active campaign. Archive the old plot and story files before replacing them.
+4. Do not delete working features merely because they are difficult to understand.
+5. Do not invent details about the existing codebase.
+6. Fix the black screen when entering outdoor areas before adding major new content.
+7. Preserve existing saves where possible. If a migration is necessary, implement and test it.
+8. Do not overwrite the player's only save without a backup.
+9. Keep the game playable offline.
+10. Do not introduce dependencies that require internet access during gameplay.
+11. Do not require a development server, terminal, Node.js or an internet connection for the final JoiPlay release.
+12. Every new feature must be integrated into actual gameplay.
+13. Every new location must have a purpose.
+14. Every major system must have a failure recovery path.
+15. Never claim that a test passed unless you actually performed it.
+16. Never claim Android or JoiPlay compatibility based only on desktop testing.
+17. If you cannot finish the entire expansion in one pass, deliver a stable, working increment and clearly identify what remains unfinished.
+18. Do not silently replace user-locked creative decisions with your own. The explicitly requested new main-story reboot is authorized and must be implemented; document the new story bible before writing it.
+19. Maintain the game's existing art direction while improving visual quality.
+20. Deliver the finished playable ZIP, not merely instructions explaining how I could build it.
+
+3. FIRST TASK — PROJECT AUDIT
+
+Before modifying anything, inspect the entire archive.
+
+Identify:
+
+- The main playable HTML file or other entry point.
+- The development source directory.
+- Any prebuilt JoiPlay release.
+- JavaScript modules and their loading order.
+- Map definitions and map generation.
+- Scene management and transition logic.
+- Collision and movement systems.
+- NPC behavior and schedules.
+- Dialogue and quest systems.
+- Existing story chapters.
+- Horror events and scare triggers.
+- Weather and day-night systems.
+- Traffic and vehicle systems.
+- Computer, phone and interface systems.
+- Save and load logic.
+- Audio loading and playback.
+- Asset paths and filename capitalization.
+- Mobile input and touch controls.
+- Duplicate files, old builds and unused assets.
+- Existing test scripts and build instructions.
+
+Create a concise internal project inventory and identify which files are authoritative.
+
+Do not blindly merge multiple builds together.
+
+If multiple versions exist, determine which one is the latest functional version using the actual code, project metadata and update reports.
+
+Before changing the game, preserve a recoverable copy of the original project in your working environment.
+
+4. CRITICAL BUG — BLACK SCREEN WHEN GOING OUTSIDE
+
+Reported behavior
+
+When I leave an indoor area and go outside, the game displays a black screen.
+
+This is the highest-priority bug.
+
+Do not assume the cause. Reproduce it and investigate the actual transition.
+
+Investigation requirements
+
+Trace the complete transition from the indoor map to the outdoor map.
+
+Check:
+
+- Door and exit triggers.
+- Destination map identifiers.
+- Destination spawn coordinates.
+- Map loading and initialization.
+- Missing or incorrectly referenced assets.
+- JavaScript exceptions.
+- Unresolved promises.
+- Scene lifecycle state.
+- Camera initialization.
+- Canvas rendering.
+- Rendering loops.
+- Fade-in and fade-out overlays.
+- Input locks.
+- Weather and lighting initialization.
+- NPC and vehicle initialization.
+- Audio initialization.
+- Save restoration.
+- Map dimensions and tile boundaries.
+- Memory usage on Android.
+- Differences between desktop and JoiPlay file loading.
+- Relative paths and case-sensitive filenames.
+- Unsupported browser APIs.
+- Race conditions between asynchronous systems.
+
+Determine whether the screen is black because the scene failed to load, the renderer stopped, a fade overlay remained active, the camera is outside the map, or another specific reason.
+
+Do not simply remove the fade effect and call the bug fixed.
+
+Required repair
+
+Implement a reliable transition lifecycle using the existing architecture wherever possible.
+
+A transition should:
+
+1. Validate the destination.
+2. Preserve the last valid scene and player position.
+3. Begin the transition.
+4. Load essential map data and assets.
+5. Initialize the destination scene.
+6. Place the player at a valid position.
+7. Initialize the camera.
+8. Confirm that the scene can render.
+9. Release input locks.
+10. Remove the transition overlay.
+11. Resume normal gameplay.
+
+Optional effects must not prevent the essential scene from loading.
+
+If weather, decorative particles, ambient audio or an optional visual effect fails, the game should continue with a fallback.
+
+Transition watchdog
+
+Add a bounded transition watchdog.
+
+If a transition cannot complete:
+
+- Stop the failed transition safely.
+- Release input locks.
+- Remove stuck overlays.
+- Restore the last valid scene or checkpoint.
+- Display a readable, nontechnical recovery message.
+- Record useful diagnostic information.
+- Allow the player to continue playing.
+
+Do not create an infinite retry loop.
+
+Do not repeatedly reload the entire game and destroy unsaved progress.
+
+Required regression test
+
+Test this exact sequence:
+
+1. Start a new game.
+2. Enter an indoor area.
+3. Walk to the exit.
+4. Transition outside.
+5. Move around the outdoor map.
+6. Interact with an NPC or object.
+7. Open the phone or another interface.
+8. Close the interface.
+9. Return indoors.
+10. Save.
+11. Reload.
+12. Go outside again.
+
+Repeat under different conditions:
+
+- Daytime.
+- Nighttime.
+- Rain.
+- Active story events.
+- Active horror events.
+- After loading an existing save.
+- After multiple consecutive transitions.
+
+If possible, test the actual release in JoiPlay on Android. If you cannot access that environment, explicitly mark JoiPlay device testing as unverified.
+
+5. CLEAN ZIP PACKAGING AND FILE ORGANIZATION
+
+I do not want to manually reorganize the extracted files.
+
+When I extract the final release ZIP, I want exactly ONE main game folder containing everything needed to play.
+
+Example:
+
+ASTERIA_WORLD_BEYOND/
+
+- index.html
+- assets/
+- data/
+- js/
+- css/
+- audio/
+- saves/
+- README.txt
+- gamepad.json, if required
+- keyboard_map.json, if required
+
+This is an illustrative structure. Adapt it to the actual project and preserve the real runtime requirements.
+
+The final folder must be immediately playable through its documented entry point.
+
+Packaging rules
+
+- No duplicate copies of the entire game.
+- No nested release folders unnecessarily.
+- No old ZIP files inside the release.
+- No obsolete backups mixed into runtime assets.
+- No unused development dependencies.
+- No development server requirement.
+- No broken relative paths.
+- No missing fonts, images, sounds or map data.
+- No unnecessary external CDN dependencies.
+- No absolute paths pointing to your development environment.
+- No references to temporary files.
+- No duplicate assets unless genuinely required.
+- No build-only files that the runtime does not need.
+
+If the project requires a separate editable source archive, deliver that separately from the playable release.
+
+Do not put both a complete source project and multiple playable builds inside the same player-facing ZIP.
+
+Include a short README explaining how to launch the game, controls, save behavior and known limitations.
+
+6. WORLD RECONSTRUCTION AND URBAN PLANNING
+
+The existing world needs better organization, not just more objects.
+
+Inspect every map and redesign poorly organized areas while preserving recognizable and useful locations, navigation, art identity and working interactions. Recontextualize locations for the new story reboot. Do not keep legacy plot events merely because the old map contains them.
+
+The world should look like a place that was deliberately built and inhabited.
+
+Campus
+
+Organize the school into logical zones:
+
+- Main entrance and security area.
+- Academic buildings.
+- Classrooms.
+- Faculty offices.
+- Administrative offices.
+- Library.
+- Computer laboratory.
+- Science laboratories.
+- Cafeteria.
+- Clinic.
+- Restrooms.
+- Gymnasium.
+- Sports grounds.
+- Courtyards.
+- Dormitories, if already part of the setting.
+- Maintenance facilities.
+- Restricted areas.
+- Underground infrastructure.
+- Outdoor walking paths.
+
+Buildings should connect through believable paths.
+
+Do not place trees, furniture, fences or decorations directly in front of entrances.
+
+Classrooms should have usable aisles and accessible exits.
+
+School facilities should be positioned logically relative to one another.
+
+Town
+
+Reorganize the town into believable districts:
+
+- Residential neighborhoods.
+- Commercial streets.
+- Public services.
+- Shopping areas.
+- Parks.
+- Transportation hubs.
+- Industrial areas.
+- Harbour and waterfront.
+- Research facilities.
+- Older historic districts.
+- Wilderness access points.
+
+Roads must connect properly.
+
+Sidewalks should not randomly terminate against walls.
+
+Crosswalks should align with pedestrian paths.
+
+Buildings should face accessible roads or paths.
+
+Traffic lights, street furniture and road markings should be placed consistently.
+
+Natural areas
+
+Create logical transitions between:
+
+- Town and forest.
+- Forest and mountains.
+- Rivers and wetlands.
+- Coast and harbour.
+- Caves and underground areas.
+- Ruins and surrounding terrain.
+
+Avoid placing random trees, rocks and structures simply to fill empty space.
+
+Natural environments should have intentional shapes, landmarks and navigable routes.
+
+World reconstruction principle
+
+Do not generate a giant map and scatter objects randomly.
+
+Design the world as connected locations with clear spatial logic, distinct identities and meaningful traversal.
+
+7. MAP VALIDATION AND COLLISION SYSTEM
+
+Create a world validation system that checks the maps automatically.
+
+Every essential map must pass validation before the release is packaged.
+
+Check:
+
+- All map identifiers exist.
+- All exits point to valid destinations.
+- All spawn coordinates are within bounds.
+- Spawn positions are not inside solid objects.
+- Door entrances are accessible.
+- Doors are not blocked by furniture or decorations.
+- Essential NPCs can be reached.
+- Quest objectives are reachable.
+- Required items are obtainable.
+- Roads connect correctly.
+- Pedestrian paths remain traversable.
+- Collision boundaries match visible objects.
+- The player cannot walk through solid buildings.
+- The player cannot become permanently trapped.
+- The camera remains within valid bounds.
+- Teleports do not place the player outside the map.
+- Story events do not permanently block required routes.
+
+Use pathfinding or flood-fill checks where appropriate.
+
+Validate reachability under relevant story states, including locked doors and temporary obstacles.
+
+Object placement rules
+
+Structures must have:
+
+- A valid map position.
+- A defined footprint.
+- Appropriate collision.
+- A logical entrance where applicable.
+- Correct visual layering.
+- Sufficient clearance around important paths.
+
+Prevent overlapping buildings, trees inside roads, furniture blocking doors, inaccessible stairs and decorations that obscure essential interactions.
+
+Add a development-only debug view for collision, navigation paths, spawn points and transition links if practical.
+
+Do not expose unfinished debug tools in normal gameplay.
+
+8. LIVING WORLD AND NPC AWARENESS
+
+The world must feel inhabited rather than like a collection of stationary characters.
+
+NPCs should have limited awareness of their surroundings and react to meaningful events.
+
+NPC perception
+
+NPCs may notice:
+
+- The player approaching.
+- Someone speaking nearby.
+- Loud environmental events.
+- A blocked doorway.
+- A blocked pedestrian path.
+- Dangerous supernatural activity.
+- A nearby fight.
+- A sudden weather change.
+- A familiar character entering the area.
+- A vehicle obstructing traffic.
+- A significant event they personally witnessed.
+
+Perception should have limits.
+
+NPCs must not know everything happening across the entire world.
+
+Use distance, line of sight, hearing range, personality and relevant story flags.
+
+NPC reactions
+
+Different characters should react differently.
+
+Examples:
+
+- A teacher tells students to return to class.
+- A student complains when the player blocks a hallway.
+- A nervous civilian moves away from a supernatural disturbance.
+- A security guard investigates a suspicious noise.
+- A shopkeeper reacts when the player enters.
+- A friend recognizes the player after a significant story event.
+- A pedestrian seeks shelter during rain.
+- A driver complains when the player blocks the road.
+
+Traffic behavior
+
+Vehicles should:
+
+- Follow valid roads.
+- Stop at appropriate intersections.
+- Maintain reasonable spacing.
+- Avoid driving through pedestrians.
+- Slow down when the road is obstructed.
+- Wait before escalating their reactions.
+- Use appropriate horn or dialogue reactions.
+- Resume movement when the obstruction clears.
+
+If the player deliberately blocks traffic, drivers can shout things such as:
+
+- “Move out of the road!”
+- “You're blocking traffic!”
+- “Come on, the light is green!”
+- “Watch where you're going!”
+
+Avoid endless repetitive shouting.
+
+Use cooldowns and varied responses.
+
+NPC memory
+
+Implement lightweight, bounded memory for important events.
+
+Examples:
+
+- Has met the player.
+- Was helped by the player.
+- Witnessed a particular incident.
+- Was previously annoyed by an obstruction.
+- Knows about a completed quest.
+- Is aware of a story revelation.
+
+Important memory should persist through saves.
+
+Temporary irritation and short-term perception should expire naturally.
+
+Do not store an unlimited history of every minor action.
+
+NPC schedules
+
+NPCs should have believable routines involving:
+
+- School attendance.
+- Breaks.
+- Lunch.
+- Work.
+- Commuting.
+- Socializing.
+- Rest.
+- Evening activities.
+- Story-specific changes.
+
+Use efficient simulation for distant NPCs and more detailed behavior near the player.
+
+NPCs must not disappear permanently because a schedule transition failed.
+
+9. WEATHER, TIME AND ENVIRONMENTAL DETAIL
+
+Expand the existing weather and time systems rather than creating competing systems.
+
+Support appropriate combinations of:
+
+- Clear skies.
+- Cloudy weather.
+- Rain.
+- Heavy rain.
+- Thunderstorms.
+- Fog.
+- Wind.
+- Heat.
+- Sunrise.
+- Sunset.
+- Nighttime.
+
+Weather should affect the environment and NPC behavior.
+
+Examples:
+
+- Wet roads during rain.
+- Umbrellas or shelter-seeking behavior.
+- Reduced visibility in fog.
+- Wind moving vegetation.
+- Puddles after rainfall.
+- Different ambient sounds.
+- Animals changing their activity.
+- Outdoor activities changing with weather.
+- Certain supernatural events becoming available under specific conditions.
+
+Weather must not break map transitions.
+
+Keep effects scalable for low-end Android devices.
+
+Do not use excessive particles, bloom, flashing or screen shake.
+
+Provide reduced-effects settings.
+
+10. FUNCTIONAL COMPUTERS AND DIGITAL WORLD
+
+Add or expand functional in-game computers.
+
+These should be actual interactive interfaces, not decorative screens.
+
+Computer desktop
+
+Include a fictional operating system with:
+
+- Desktop.
+- File manager.
+- Web browser.
+- Email.
+- Notes.
+- Calendar.
+- Image viewer.
+- Settings.
+- School applications.
+- Story-related files.
+- Optional in-game games or utilities.
+
+The interface should support touch and mouse input.
+
+Everything must work offline using local game data.
+
+Do not connect to real websites, collect real credentials or require real accounts.
+
+In-game internet
+
+Create an original fictional internet with interconnected websites.
+
+Possible websites:
+
+- Asteria school portal.
+- Halden local news.
+- Public transportation information.
+- Weather service.
+- Local community forum.
+- Research archive.
+- Digital library.
+- Lost-and-found board.
+- An unusual fictional entertainment website.
+- An eerie hidden supernatural archive.
+
+Websites should have believable layouts and useful content.
+
+Some pages can change based on story progression.
+
+A normal-looking website may gradually become unsettling through subtle anomalies.
+
+For example, an innocent digital garden website could contain an unusual link that opens a fictional hidden area within the game.
+
+Create original names, designs, text, images and puzzles. Do not copy an existing real website or its copyrighted assets.
+
+Digital horror
+
+Use psychological atmosphere and environmental storytelling:
+
+- A page changes after a story event.
+- A fictional email arrives from an unknown in-game sender.
+- A saved document contains an unexpected revision.
+- A website remembers an earlier in-game choice.
+- A school map contains an extra room.
+- A photograph shows a fictional location before it was built.
+- A digital portal leads to a playable supernatural space.
+
+All horror effects must remain inside the game.
+
+Never manipulate the player's real files, operating system, contacts, browser history or device settings.
+
+Provide an accessible way to close interfaces and recover from interrupted events.
+
+11. NEW MAIN STORY — COMPLETE ORIGINAL REBOOT
+
+The user explicitly requests a totally new, compelling, twist-driven story. This section is governed by Part One-A, which has higher priority than any older instruction to continue or preserve the legacy plot.
+
+Treat the legacy 15-chapter story as a reference archive. Do not append Chapter 16 to it as the main campaign. Do not merely rename characters, change a few events or rephrase existing dialogue. Create a new story bible, a new campaign timeline, original lore, original character arcs, a new clue structure, new chapter objectives and a new ending.
+
+Use “The Uncounted” as the recommended starting premise in Part One-A unless a demonstrably stronger original direction is developed. The final story must be designed before full chapter implementation.
+
+Story progression should begin with ordinary school and town life, move into a layered investigation, reveal a coherent supernatural or institutional truth, and expand into larger RPG-scale consequences only when the player has earned that change. Do not rush from the first school day to cosmic powers or universe-ending stakes.
+
+The campaign must include:
+- A central mystery with a known true answer in the Story Bible.
+- A focused core cast with distinct motivations and arcs.
+- A secondary cast whose routines and secrets make the world feel inhabited.
+- An interlocking clue network across maps, dialogue, documents, the computer OS, photos, schedules, transit, shops and optional activities.
+- A midpoint reversal that changes the player's understanding.
+- A late reveal that is surprising but fairly foreshadowed.
+- Meaningful consequences for characters, locations and gameplay.
+- An emotionally satisfying climax and a clear ending for the main question.
+- Optional side cases that deepen the world without carrying required exposition.
+
+Every chapter must be playable through exploration, investigation, interaction, puzzles, choices or other game systems. Do not write the campaign as a visual novel pasted onto a walking simulator.
+
+Make ordinary scenes interesting through subtext, distinct voices and meaningful behavior. Keep humor character-driven. Avoid forced internet slang, corny declarations, generic villain monologues, repetitive banter, lore dumps and arbitrary shock twists.
+
+No required solution may depend on one easily missed clue. Provide alternate evidence, journal tracking and a hint/recovery route for mandatory deductions. Red herrings must be explained later.
+
+The new campaign may reuse the existing cast, visual assets, maps and gameplay systems where useful, but re-evaluate every legacy character's new role. Preserve character appearance/identity where the project or user has explicitly locked it; write new goals, secrets, conflicts and story arcs. Do not falsely treat old relationship progress or story flags as compatible with the reboot.
+
+The old opening film and the v17 title animation may be reused as technical assets or re-edited if they fit the new plot. If they contradict the new story, create an original replacement using the existing film-production pipeline. Never retain an old narrative scene solely to avoid writing a new one.
+
+Do not specify an arbitrary chapter count before the plot structure is designed. Prioritize complete arcs, pacing and payoff over inflated chapter numbers.
+
+12. COMBAT AND FIGHTING BACK
+
+Introduce combat during the middle and late storyline, not immediately at the beginning.
+
+The player should gradually gain the ability to defend themselves against supernatural threats.
+
+Recommended combat model
+
+Start with a responsive turn-based or tactical combat system suitable for Android.
+
+The system should include:
+
+- Basic attack.
+- Defend.
+- Counter.
+- Magic.
+- Items.
+- Escape.
+- Companion actions.
+- Enemy intentions.
+- Status effects.
+- Recovery.
+- Victory and defeat handling.
+
+If the existing game already has a suitable combat system, improve and extend it instead of replacing it unnecessarily.
+
+Enemy design
+
+Enemies should have distinct behavior.
+
+Examples:
+
+- A creature that prepares a powerful attack.
+- A creature that changes behavior when its surroundings change.
+- A creature vulnerable to a specific magical interaction.
+- A defensive enemy that rewards timing.
+- A supernatural entity that must be investigated before it can be confronted.
+
+Avoid making every enemy a larger health bar.
+
+Boss encounters
+
+Bosses should have:
+
+- Recognizable phases.
+- Clear telegraphs.
+- Distinct mechanics.
+- Fair opportunities to respond.
+- Environmental interaction.
+- Story relevance.
+- Recovery checkpoints.
+
+Avoid unavoidable damage loops and excessively long fights.
+
+Defeat handling
+
+A failed encounter should not corrupt the save or erase large amounts of progress.
+
+Return the player to a valid checkpoint or safe location.
+
+Do not leave combat music, input locks or overlays active after the encounter ends.
+
+Mobile combat interface
+
+Use readable touch targets, clear action descriptions and responsive feedback.
+
+The player should be able to understand what an action does before selecting it.
+
+13. MAGIC AND SUPERNATURAL ABILITIES
+
+Create a coherent magic system that belongs to Asteria's setting.
+
+Magic should have rules, limitations and progression.
+
+Possible schools of magic
+
+- Elemental magic.
+- Defensive magic.
+- Restoration.
+- Spatial magic.
+- Temporal magic.
+- Illusion.
+- Detection.
+- Dimensional magic.
+- Cosmic magic.
+
+Do not unlock all schools at once.
+
+Ability structure
+
+Each ability should define:
+
+- Name.
+- Description.
+- School.
+- Unlock condition.
+- Energy cost.
+- Cooldown.
+- Targeting rules.
+- Range or valid context.
+- Effect.
+- Limitations.
+- Visual and audio feedback.
+- Save and load behavior.
+
+Magic progression
+
+Abilities may be learned through:
+
+- Story events.
+- Training.
+- Research.
+- Ancient records.
+- Exploration.
+- Character relationships.
+- Optional challenges.
+
+Magic should also have noncombat uses.
+
+Examples:
+
+- Reveal hidden symbols.
+- Open a magical seal.
+- Illuminate a dark passage.
+- Stabilize a portal.
+- Move a magical object.
+- Investigate an anomaly.
+- Protect an NPC.
+- Traverse a previously inaccessible area.
+
+Avoid permanent progression blockers if the player misses an optional spell.
+
+14. DIMENSIONAL TRAVEL
+
+Dimensional exploration should be one of the update's signature systems.
+
+Create distinct dimensions with their own environments, rules, creatures, objectives and visual identities.
+
+Suggested dimensions
+
+Mirror Halden
+
+An alternate version of the town where familiar landmarks have changed.
+
+Use recognizable locations with meaningful differences.
+
+The Unwritten Campus
+
+A strange version of Asteria with altered architecture, impossible corridors and missing records.
+
+Focus on exploration and psychological horror.
+
+The Verdant Rift
+
+A supernatural wilderness with unusual plants, creatures and environmental interactions.
+
+The Astral Ocean
+
+A cosmic environment with floating landmasses, unusual gravity and luminous structures.
+
+The Between
+
+A transit realm connecting unstable portals.
+
+Use it as a controlled travel network rather than an empty map.
+
+These are proposals. Adapt them to the new Story Bible. The legacy lore is reference material unless the user explicitly approves a particular element for the reboot.
+
+Portal system
+
+Portals should have:
+
+- Unique identifiers.
+- Valid destinations.
+- Unlock conditions.
+- Visual indicators.
+- Return routes.
+- Safe arrival points.
+- Failure recovery.
+- Save compatibility.
+
+Never strand the player permanently in a dimension.
+
+Each dimension must have at least one meaningful activity or narrative purpose.
+
+15. TIME TRAVEL
+
+Time travel should affect gameplay and narrative, not merely change the background.
+
+Suggested mechanics
+
+- Visit earlier versions of locations.
+- Investigate historical events.
+- Discover the origin of supernatural incidents.
+- Place an object in the past and recover it in the present.
+- Change a limited event and observe its consequences.
+- Visit alternate outcomes.
+- Restore a damaged timeline.
+
+Timeline architecture
+
+Use explicit timeline identifiers and persistent flags.
+
+Separate:
+
+- Main story state.
+- Historical scene state.
+- Alternate timeline state.
+- Temporary travel state.
+- Persistent discoveries.
+
+Do not allow arbitrary changes to destroy mandatory quest progression.
+
+Provide checkpoints and a safe return mechanism.
+
+Example
+
+The player investigates an abandoned building in the present.
+
+They travel to an earlier period and discover that it was once a functioning research facility.
+
+A choice made in the past changes which records are available in the present.
+
+The game must correctly save and reload both the timeline state and the resulting world changes.
+
+16. SPACE EXPLORATION
+
+Space exploration belongs to the late storyline.
+
+It should feel like a major achievement, not an early-game menu option.
+
+Potential destinations
+
+- Lunar research station.
+- Orbital observatory.
+- Abandoned spacecraft.
+- Alien forest.
+- Crystalline planet.
+- Ancient drifting city.
+- Cosmic anomaly.
+- Extraterrestrial ocean.
+- Deep-space research installation.
+
+Each destination should offer:
+
+- A distinct environment.
+- A reason to explore.
+- Environmental storytelling.
+- Discoverable records or objects.
+- Unique creatures or phenomena.
+- A meaningful objective.
+- A safe return route.
+
+Space travel system
+
+Begin with a destination-selection and expedition system rather than attempting to simulate an entire universe.
+
+Use handcrafted or carefully generated exploration areas.
+
+Avoid enormous empty maps.
+
+Provide clear travel requirements, destination information and save handling.
+
+17. BIOMES AND ECOSYSTEMS
+
+Expand the world with distinct biomes.
+
+Temperate forest
+
+- Birds.
+- Insects.
+- Small mammals.
+- Deer.
+- Fallen trees.
+- Streams.
+- Seasonal vegetation.
+
+Wetlands
+
+- Frogs.
+- Reeds.
+- Water birds.
+- Shallow water.
+- Flooded paths.
+- Muddy terrain.
+
+Coast
+
+- Crabs.
+- Seabirds.
+- Fish.
+- Tides.
+- Beaches.
+- Rocky shorelines.
+- Fishing activity.
+
+Mountains
+
+- Rocky slopes.
+- Cold weather.
+- Mountain trails.
+- Waterfalls.
+- Scenic viewpoints.
+- Mountain wildlife.
+
+Caves
+
+- Bats.
+- Underground streams.
+- Mineral formations.
+- Ancient structures.
+- Bioluminescent organisms.
+
+Alien environments
+
+- Fictional plants.
+- Unusual wildlife.
+- Different atmospheric conditions.
+- Distinct terrain.
+- Supernatural ecosystems.
+- Environmental hazards with readable rules.
+
+Wildlife behavior
+
+Animals should:
+
+- Move naturally.
+- Avoid or approach the player according to species.
+- React to weather.
+- Change activity by time of day.
+- Use appropriate habitats.
+- Avoid walking through walls.
+- Despawn and respawn safely.
+- Remain efficient on mobile devices.
+
+Do not simulate every animal in the entire world at full detail.
+
+Use local activation, distance-based updates and population limits.
+
+18. STRUCTURES AND ENVIRONMENTAL INTERACTIONS
+
+Add more structures, but ensure they serve a purpose.
+
+Possible additions:
+
+- Train stations.
+- Bus stops.
+- Research laboratories.
+- Greenhouses.
+- Observatory.
+- Hospitals or clinics.
+- Libraries.
+- Museums.
+- Convenience stores.
+- Residential buildings.
+- Workshops.
+- Public parks.
+- Bridges.
+- Tunnels.
+- Fishing docks.
+- Ruins.
+- Underground shelters.
+- Magical shrines.
+- Portal stations.
+- Spaceports.
+
+Structures should be enterable when appropriate.
+
+If a building is decorative, make that clear visually.
+
+Do not create doors that appear usable but lead nowhere without explanation.
+
+Add interactions such as:
+
+- Reading signs.
+- Sitting.
+- Opening containers.
+- Using computers.
+- Inspecting objects.
+- Operating switches.
+- Collecting items.
+- Reading books.
+- Observing wildlife.
+- Using transport.
+- Investigating anomalies.
+
+Interactions should provide useful information, atmosphere or gameplay value.
+
+19. TRANSPORTATION AND TRAVERSAL
+
+Expand travel options as the world grows.
+
+Potential systems:
+
+- Walking.
+- Running.
+- Bicycles.
+- Public buses.
+- Trains.
+- Boats.
+- Story-controlled vehicles.
+- Magical portals.
+- Dimensional gateways.
+- Spacecraft expeditions.
+
+Transportation should connect existing areas logically.
+
+Provide clear destinations and travel requirements.
+
+Do not allow fast travel to bypass mandatory story progression.
+
+Unlock destinations through discovery or story events.
+
+Validate every arrival location.
+
+20. INVENTORY, QUESTS AND PROGRESSION
+
+Expand the existing inventory and quest systems.
+
+Inventory categories
+
+- Quest items.
+- Consumables.
+- Equipment.
+- Magical artifacts.
+- Research records.
+- Keys and access items.
+- Collectibles.
+- Crafting materials.
+
+Avoid inventory clutter and duplicate items caused by repeated events.
+
+Quest journal
+
+Include:
+
+- Main quests.
+- Side quests.
+- Character quests.
+- Investigation records.
+- Completed quests.
+- Current objectives.
+- Relevant clues.
+
+Quest objectives should update when the player actually performs the required action.
+
+Do not mark quests complete merely because a dialogue window opened.
+
+Progression
+
+Use a coherent progression system for:
+
+- Character abilities.
+- Magic.
+- Exploration access.
+- Companion development.
+- Combat experience.
+- Story milestones.
+
+Avoid excessive grinding.
+
+Do not make ordinary school-life activities irrelevant after supernatural powers unlock.
+
+21. RELATIONSHIPS AND CHARACTER DEVELOPMENT
+
+Retain useful existing character designs, names and recognizable core traits where appropriate, but create new character arcs, secrets, motivations and relationship progression for the reboot. Preserve any character details explicitly locked by the user. Do not carry old plot outcomes forward as if they automatically belong to the new canon.
+
+NPCs should respond to:
+
+- Previous conversations.
+- Completed quests.
+- Shared experiences.
+- Story revelations.
+- Player choices.
+- Significant world events.
+
+Expand character arcs through meaningful scenes rather than repetitive dialogue.
+
+Companions should have distinct roles and opinions.
+
+Do not make every character react identically.
+
+If the reboot changes a legacy relationship, document the change in the Story Bible and make it dramatically credible. Do not change user-locked character facts or identities without permission.
+
+Maintain appropriate, age-appropriate school-life relationships.
+
+22. HORROR SYSTEM
+
+Preserve the game's psychological-horror capability and visual language, while writing a new horror mythology and new narrative meaning for encounters.
+
+Improve horror through atmosphere, uncertainty and environmental storytelling rather than constant jumpscares.
+
+Use:
+
+- Subtle sound changes.
+- Unusual NPC behavior.
+- Environmental anomalies.
+- Missing objects.
+- Unexpected computer messages.
+- Strange reflections.
+- Altered maps.
+- Delayed responses.
+- Story-dependent events.
+
+Horror event lifecycle
+
+Every horror event must have:
+
+- Start conditions.
+- A unique event identifier.
+- A clear completion state.
+- Cleanup logic.
+- A timeout or recovery path.
+- Input restoration.
+- Audio restoration.
+- Overlay removal.
+- Save compatibility.
+
+Never leave a scare image, portrait, black overlay, audio loop or input lock permanently active.
+
+Do not allow multiple incompatible horror events to stack uncontrollably.
+
+Provide reduced-intensity settings and a way to skip particularly intense effects without blocking story progression.
+
+23. VISUAL AND AUDIO DIRECTION
+
+Maintain the existing game's visual identity.
+
+Improve:
+
+- Map composition.
+- Lighting consistency.
+- Sprite readability.
+- Environmental detail.
+- Character portraits.
+- Interface clarity.
+- Animation consistency.
+- Sound placement.
+- Ambient soundscapes.
+
+Use original or properly licensed assets.
+
+Do not steal graphics, music or other assets from commercial games.
+
+If using free assets, verify their licenses and include required attribution.
+
+Do not use placeholder graphics in the final release without clearly identifying them.
+
+Avoid excessive bloom, neon, visual clutter and screen effects.
+
+The game should remain readable on a small Android screen.
+
+24. MOBILE AND JOIPLAY COMPATIBILITY
+
+The release must prioritize Android usability.
+
+Controls
+
+Support:
+
+- Touch movement.
+- Interact button.
+- Menu button.
+- Back or cancel.
+- Dialogue advancement.
+- Combat controls.
+- Scrollable interfaces.
+- Keyboard controls where available.
+- Gamepad support if the existing project supports it.
+
+Ensure touch controls do not cover essential interface elements.
+
+Prevent accidental double activation.
+
+Performance
+
+Use:
+
+- Asset caching.
+- Lazy loading where safe.
+- Offscreen culling.
+- Bounded NPC updates.
+- Bounded particle counts.
+- Efficient collision queries.
+- Distance-based simulation.
+- Reusable objects where appropriate.
+- Audio cleanup.
+- Scene resource cleanup.
+
+Avoid:
+
+- Unlimited timers.
+- Duplicate event listeners.
+- Multiple active rendering loops.
+- Unbounded arrays.
+- Repeated loading of the same assets.
+- Full-world simulation every frame.
+- Excessive memory use.
+
+Provide graphics and effects settings suitable for low-end devices.
+
+Do not assume every modern browser API is available in JoiPlay.
+
+Test or provide fallbacks for APIs that may be unsupported.
+
+25. SAVE SYSTEM AND DATA INTEGRITY
+
+Inspect the existing save format before changing it.
+
+Preserve compatibility where possible.
+
+Save data should include relevant:
+
+- Player position.
+- Current map.
+- Story progression.
+- Quest state.
+- Inventory.
+- Character relationships.
+- Abilities.
+- Combat progression.
+- Discovered locations.
+- Timeline state.
+- Dimension state.
+- Important NPC memory.
+- Settings.
+
+Use versioned save data.
+
+If migration is necessary:
+
+1. Read the old save safely.
+2. Preserve a backup.
+3. Validate required fields.
+4. Supply safe defaults for new fields.
+5. Migrate to the new version.
+6. Verify the migrated save.
+7. Avoid destroying the original if migration fails.
+
+Do not save the player inside a wall, invalid map or unfinished transition.
+
+If a saved location is invalid, recover to a known safe checkpoint.
+
+Test saving and loading after every major new system is introduced.
+
+26. BUG PREVENTION AND AUTOMATED TESTING
+
+Do not treat testing as an optional final step.
+
+Create a repeatable test process.
+
+Essential tests
+
+- New game starts.
+- Existing save loads.
+- New save loads.
+- Indoor-to-outdoor transition works.
+- Outdoor-to-indoor transition works.
+- Every map exit has a valid destination.
+- Every required quest location is reachable.
+- NPC dialogue opens and closes.
+- Menus open and close.
+- Phone and computer interfaces close correctly.
+- Weather changes without freezing.
+- Horror events clean up.
+- Combat starts and ends.
+- Defeat recovery works.
+- Magic costs and cooldowns work.
+- Portals have return routes.
+- Time travel preserves valid progression.
+- Space expeditions return correctly.
+- Touch controls remain responsive.
+- Repeated transitions do not accumulate resources.
+
+Stress tests
+
+Where possible, test:
+
+- Twenty consecutive map transitions.
+- Repeated menu opening and closing.
+- Multiple NPCs moving simultaneously.
+- Rain during an active story event.
+- Saving and loading after a dimensional crossing.
+- Combat followed by a map transition.
+- Loading a save after a failed optional effect.
+- Extended play sessions.
+
+Use automated checks where practical.
+
+Inspect runtime errors and fix the underlying causes.
+
+Do not hide errors merely to make the console look clean.
+
+Error reporting
+
+Add a development diagnostic log containing:
+
+- Error type.
+- Current scene.
+- Current map.
+- Transition state.
+- Relevant event identifier.
+- Recoverable context.
+
+Do not collect personal information or transmit logs externally.
+
+For the player, display a short recovery message rather than a raw stack trace.
+
+27. IMPLEMENTATION ORDER
+
+Implement the update in stable stages.
+
+Phase 1 — Foundation repair
+
+- Audit the project.
+- Reproduce the outdoor black screen.
+- Repair scene transitions.
+- Fix save and load issues.
+- Clean the release structure.
+- Establish regression tests.
+
+Phase 2 — World reconstruction
+
+- Reorganize existing maps.
+- Correct collision.
+- Validate paths and entrances.
+- Improve roads and sidewalks.
+- Repair inaccessible locations.
+- Improve world composition.
+
+Phase 3 — Living world
+
+- NPC awareness.
+- NPC schedules.
+- Traffic reactions.
+- Weather interactions.
+- Wildlife.
+- Environmental details.
+- Functional computers.
+
+Phase 4 — Story expansion
+
+- Design and implement the new reboot campaign; archive rather than simply extend the legacy chapters.
+- Add meaningful side quests.
+- Develop characters.
+- Add new locations.
+- Introduce supernatural progression.
+
+Phase 5 — Combat and magic
+
+- Defensive combat.
+- Enemy behavior.
+- Magic abilities.
+- Companion actions.
+- Boss encounters.
+- Progression and recovery.
+
+Phase 6 — Dimensional and temporal expansion
+
+- Portals.
+- Alternate dimensions.
+- Timeline management.
+- Historical locations.
+- Consequences across timelines.
+
+Phase 7 — Cosmic expansion
+
+- Space travel.
+- Alien biomes.
+- Cosmic environments.
+- Late-game chapters.
+- Optional postgame exploration.
+
+Phase 8 — Final optimization and release
+
+- Regression testing.
+- Save migration testing.
+- Mobile performance.
+- Asset verification.
+- Clean packaging.
+- Release notes.
+- Known issues.
+
+Each phase must leave the game in a playable state.
+
+Do not begin a major expansion on top of a known critical progression blocker.
+
+28. CREATIVE QUALITY, STORYTELLING AND ORIGINALITY
+
+The game must feel authored, distinctive and emotionally credible. Refer to Part One-A for the full narrative design requirements. This section is the practical quality gate.
+
+Do not make every new location look like the same map with a different color. Do not make every NPC use the same dialogue. Do not make every quest a fetch quest. Do not make every chapter a sequence of text boxes. Do not make every reveal louder than the one before it.
+
+Use environmental storytelling, exploration, character behavior, meaningful choices, documents, maps, sound, schedules and interactive objects.
+
+The main story should have:
+- A clear premise and central question.
+- A predetermined answer to the central mystery.
+- An original world history and internally consistent rules.
+- A focused core cast with separate goals and conflicts.
+- A character-driven emotional throughline.
+- A layered clue network.
+- Carefully foreshadowed twists.
+- A meaningful midpoint reversal.
+- An earned climax and an ending that resolves the main question.
+
+Each chapter should change something: the player's understanding, a character relationship, a location, a faction's behavior, a system state or the stakes. If a scene changes nothing, shorten it, combine it with a stronger scene or remove it.
+
+Dialogue must sound like people speaking, not an exposition engine. Give characters individual voices. Use subtext and restraint. Avoid forced slang, cringe one-liners, melodramatic speeches, repeated jokes, empty threats and convenient explanations.
+
+Avoid twists that invalidate the player's experience or rely on a last-minute explanation. A twist must have a clue trail and create meaningful consequences.
+
+Use surprise with purpose. Examples of good design patterns include:
+- An ordinary map detail that becomes evidence later.
+- A character's routine that contradicts their claimed whereabouts.
+- A computer record that is technically valid but contextually impossible.
+- A photograph that changes what the player thinks happened, without changing its actual pixels through arbitrary magic.
+- A route or timetable that exposes a gap in the town's official story.
+- A mundane side quest that reveals a character's motive or a past decision.
+- A familiar Quiet Hour location whose meaning changes after the player learns its history.
+
+These are narrative patterns, not mandatory plot beats. Do not copy another game's distinctive story or signature scenes.
+
+Every mandatory mystery deduction must be fair, supported by more than one clue and recorded in the journal. Optional clues may deepen interpretation but must not be required to finish the campaign unless there is a backup discovery path.
+
+Use the actual features of Asteria as story tools, but do not turn every feature into a secret. Preserve ordinary school life and believable town routines so that the unusual details remain effective.
+
+The game must be interesting to play even between major story reveals. Include exploration, relationships, optional activities, puzzles, school routines, arcade play, side cases, small discoveries and downtime that naturally fit the world.
+
+29. FINAL DELIVERABLES
+
+Deliver the following:
+
+A. Playable release ZIP
+
+A clean ZIP containing exactly one main game folder.
+
+The game must include all runtime essentials and a documented entry point.
+
+B. Editable source archive
+
+Provide separately if the source differs from the playable release.
+
+Include the actual source files and any necessary build instructions.
+
+C. Update changelog
+
+Separate the changelog into:
+
+- Bugs fixed.
+- Existing systems improved.
+- New systems implemented.
+- Maps reconstructed.
+- New maps.
+- Story content.
+- Performance improvements.
+- Save compatibility.
+- Known issues.
+
+D. Testing report
+
+For each important test, state:
+
+- What was tested.
+- How it was tested.
+- Result.
+- Any limitations.
+
+Clearly distinguish:
+
+- Implemented.
+- Tested successfully.
+- Implemented but untested.
+- Partially implemented.
+- Planned but not implemented.
+
+E. Launch instructions
+
+Explain exactly:
+
+1. How to extract the ZIP.
+2. Which folder to open.
+3. Which file to launch.
+4. How to use it in JoiPlay.
+5. Where saves are stored.
+6. Whether existing saves are compatible.
+7. Any device-specific limitations.
+
+Do not claim the game is fully tested on JoiPlay unless you actually ran it there.
+
+30. FINAL ACCEPTANCE CRITERIA
+
+The update is not ready if:
+
+- Going outside still produces a black screen.
+- The game cannot recover from a failed transition.
+- The ZIP contains multiple confusing game copies.
+- Buildings or decorations block essential routes.
+- Required quest locations are unreachable.
+- The player can become permanently trapped.
+- Saves are silently corrupted.
+- New interfaces cannot be closed.
+- Combat cannot end correctly.
+- Portals lack valid return routes.
+- New features exist only as unused code.
+- The release requires missing external assets.
+- Major advertised features are merely placeholders.
+- The AI claims tests passed without performing them.
+
+Prioritize a stable, integrated game over an enormous quantity of unfinished features.
+
+If the full scope exceeds your available execution time or output limits, complete the highest-priority playable increment, package it, and provide an exact continuation plan referencing the actual files and remaining tasks.
+
+Do not pretend the unfinished expansion is complete.
+
+---
+
+BEGIN DEVELOPMENT
+
+Start by extracting and inspecting the uploaded Asteria ZIP.
+
+Identify the actual playable build and source architecture.
+
+Reproduce and repair the outdoor black-screen issue first.
+
+Then reconstruct and validate the existing world, implement the expansion in stages, and package the playable release in one clean main folder.
+
+Use the uploaded game as the foundation. Do not replace it with an unrelated project.
+
+The goal is a living, coherent, expandable Asteria RPG that actually works.
+
+---
+
+31. REALISTIC PROJECT SCOPE AND MILESTONE SYSTEM
+
+31.1. Project philosophy
+
+World Beyond is a long-term expansion, not a single unrestricted development task.
+
+Treat the master prompt as the complete creative vision. Treat the milestone system below as the actual implementation schedule.
+
+Do not attempt every requested feature simultaneously.
+
+Prioritize:
+
+1. Playability.
+2. Stability.
+3. Verified gameplay and content-system preservation (with the main story intentionally rebooted).
+4. Progression integrity.
+5. Mobile performance.
+6. Meaningful new content.
+7. Expansion of the world's scale.
+8. Visual polish.
+
+A feature is not finished simply because its code exists. It must be integrated, accessible, functional, tested and compatible with the rest of the game.
+
+Never sacrifice a working feature to make room for an unfinished expansion.
+
+---
+
+31.2. Scope classification
+
+Classify every task into one of four categories.
+
+Priority| Classification| Meaning
+P0| Critical| Blocks gameplay, causes crashes, corrupts saves or prevents progression.
+P1| Essential| Major existing systems that need repair, validation or completion.
+P2| Expansion| New playable content and mechanics supporting World Beyond.
+P3| Stretch| Ambitious optional features that can wait until the foundation is stable.
+
+Examples:
+
+P0
+
+- Black screen when leaving buildings.
+- Broken map transitions.
+- Invalid player spawn positions.
+- Corrupted saves.
+- Permanent input locks.
+- Missing essential assets.
+
+P1
+
+- Poor building placement.
+- Blocked sidewalks.
+- Broken NPC schedules.
+- Traffic pathfinding problems.
+- Unresponsive interfaces.
+- Inconsistent collision.
+
+P2
+
+- New chapters.
+- Functional magic.
+- Tactical combat.
+- New districts.
+- Dimensional portals.
+- Wildlife.
+- Functional computers.
+
+P3
+
+- Extensive alternate timelines.
+- Multiple explorable planets.
+- Procedurally generated worlds.
+- Large-scale ecosystem simulation.
+- New Game Plus.
+- Extensive spacecraft customization.
+
+P0 issues must be resolved before beginning major P2 work.
+
+P3 features must not delay a stable release.
+
+---
+
+32. RELEASE ROADMAP
+
+The following roadmap describes proposed milestones. Adjust the exact workload after inspecting the real project.
+
+Do not invent completed milestones.
+
+Each milestone must produce a playable build or a clearly documented development increment.
+
+M0 — Project audit and baseline
+
+Goal: Understand the actual game before modifying it.
+
+Tasks
+
+- Extract and inspect the uploaded ZIP.
+- Identify the authoritative playable build.
+- Identify the source files.
+- Identify duplicate and obsolete builds.
+- Document the runtime architecture.
+- Identify existing maps and transitions.
+- Identify save formats.
+- Inventory existing features.
+- Record known bugs.
+- Establish a recoverable original baseline.
+- Establish a repeatable testing process.
+
+Acceptance criteria
+
+- The actual game entry point is identified.
+- The original project remains recoverable.
+- Existing features are documented.
+- Critical bugs are listed with reproduction steps where possible.
+- The developer can explain which files must be modified and why.
+
+Deliverable
+
+A baseline audit and initial bug register.
+
+Do not redesign the game during this milestone.
+
+---
+
+M1 — Critical stability and black-screen repair
+
+Goal: Make the existing game reliably playable.
+
+Tasks
+
+- Investigate the outdoor black-screen bug.
+- Repair the underlying transition failure.
+- Validate destination maps and spawn coordinates.
+- Repair stuck fades and input locks.
+- Ensure rendering resumes after transitions.
+- Add bounded recovery for failed transitions.
+- Fix critical save and load failures.
+- Verify essential assets.
+- Fix other discovered P0 bugs.
+
+Acceptance criteria
+
+- Indoor-to-outdoor transitions work in the tested environment.
+- Outdoor-to-indoor transitions work.
+- Failed transitions recover safely.
+- The player can save and reload after travelling.
+- Repeated transitions do not create duplicate rendering loops.
+- No known reproducible P0 bugs remain in the tested scope.
+
+Required regression test
+
+Perform at least 20 consecutive map transitions across representative indoor and outdoor locations.
+
+Also test transitions with weather, menus and story events where supported.
+
+If a test cannot be performed, mark it as unverified.
+
+Deliverable
+
+World Beyond M1 — Stability Build
+
+This build must remain close to the original game, with critical repairs rather than unrelated expansion.
+
+---
+
+M2 — Clean packaging and world reconstruction
+
+Goal: Repair the physical organization of the existing world.
+
+Tasks
+
+- Reorganize the release ZIP.
+- Remove duplicate runtime builds.
+- Verify relative asset paths.
+- Reconstruct poorly organized existing maps.
+- Correct building placement.
+- Repair roads and sidewalks.
+- Clear blocked entrances.
+- Repair collision boundaries.
+- Validate map connections.
+- Verify quest and NPC accessibility.
+
+Initial scope
+
+Start with the campus and the primary town area.
+
+After those pass validation, extend the same process to other existing regions.
+
+Do not rebuild every map simultaneously.
+
+Acceptance criteria
+
+- Essential buildings have accessible entrances.
+- Essential NPCs and quest objectives are reachable.
+- Structures do not unintentionally overlap.
+- Spawn points are valid.
+- Existing story locations remain functional.
+- The release ZIP extracts into exactly one main playable folder.
+
+Deliverable
+
+World Beyond M2 — Reconstructed World
+
+---
+
+M3 — Living world systems
+
+Goal: Make the existing world feel inhabited and reactive.
+
+Tasks
+
+- Improve NPC schedules.
+- Add bounded NPC perception.
+- Add obstruction reactions.
+- Improve vehicle spacing and traffic behavior.
+- Add pedestrian reactions to weather.
+- Introduce limited persistent NPC memory.
+- Add environmental interactions.
+- Introduce a small wildlife system.
+- Improve local ambient details.
+
+Initial scope
+
+Implement these systems in one representative district first.
+
+Suggested district: the campus entrance and nearby town streets.
+
+Once stable, expand them to other compatible maps.
+
+Acceptance criteria
+
+- NPCs can navigate without getting permanently stuck.
+- Drivers react to blocked roads without endless dialogue spam.
+- NPC awareness respects distance and visibility.
+- Schedules survive map transitions and save reloads.
+- Wildlife does not cause excessive performance costs.
+- The district remains playable on the target device where tested.
+
+Deliverable
+
+World Beyond M3 — Living Halden
+
+---
+
+M4 — Digital world and story expansion
+
+Goal: Expand the school-life horror identity through functional computers and new narrative content.
+
+Tasks
+
+- Implement the in-game computer desktop.
+- Add a local fictional browser.
+- Add school portal functionality.
+- Add story-related email.
+- Add notes and file viewing.
+- Introduce an original supernatural website.
+- Add a short investigation storyline.
+- Connect discoveries to the new reboot campaign flags and its approved Story Bible.
+
+Initial scope
+
+Build one complete computer experience containing:
+
+- One desktop.
+- One functional browser.
+- One school portal.
+- One fictional email application.
+- One notes application.
+- One original horror website.
+- One playable investigation quest.
+
+Do not build dozens of unfinished applications.
+
+Acceptance criteria
+
+- Every advertised application has a working purpose.
+- The interface opens and closes reliably.
+- Story flags persist after saving.
+- The website works offline.
+- The investigation has a beginning, middle and conclusion.
+- The player can return to normal gameplay.
+
+Deliverable
+
+World Beyond M4 — Digital Shadows
+
+---
+
+M5 — Combat and magic foundation
+
+Goal: Introduce a complete, balanced supernatural encounter system.
+
+Tasks
+
+- Implement tactical combat.
+- Add attack, defend, counter and escape actions.
+- Add a small initial magic system.
+- Implement energy costs and cooldowns.
+- Add enemy intentions.
+- Add companion actions where appropriate.
+- Implement victory and defeat recovery.
+- Integrate any selected defensive/combat mechanics with the new reboot campaign, not the retired Chapter 1–15 continuity.
+- Add touch-friendly combat controls.
+
+Initial scope
+
+Begin with:
+
+- One combat arena or encounter location.
+- One playable combat system.
+- Three distinct enemy behavior types.
+- One introductory boss.
+- Four to six functional magical abilities.
+- One short training sequence.
+- One story encounter demonstrating the system.
+
+These are suggested scope limits, not requirements to invent content that contradicts existing lore.
+
+Acceptance criteria
+
+- Every combat action resolves correctly.
+- Enemy turns cannot freeze the encounter.
+- Defeat returns the player to a safe state.
+- Escape works where permitted.
+- Magic costs and cooldowns persist correctly.
+- Combat cleanup restores normal movement and audio.
+- Existing early-game progression remains intact.
+
+Deliverable
+
+World Beyond M5 — Awakening
+
+---
+
+M6 — First major dimensional expansion
+
+Goal: Establish a reusable dimensional travel system through one complete destination.
+
+Tasks
+
+- Implement portal registration.
+- Add destination validation.
+- Add story-based portal unlocking.
+- Create one alternate dimension.
+- Add unique environmental rules.
+- Add one new biome.
+- Add dimension-specific creatures.
+- Add a meaningful quest.
+- Add a safe return portal.
+- Preserve dimension state in saves.
+
+Initial scope
+
+One fully realized dimension is sufficient for this milestone.
+
+Suggested structure:
+
+- Arrival area.
+- Exploration area.
+- Landmark or dungeon.
+- Story encounter.
+- Return route.
+
+Do not create five empty dimensions just to increase the map count.
+
+Acceptance criteria
+
+- The player can enter and leave the dimension.
+- Saving and loading inside it works.
+- The player cannot become permanently stranded.
+- Existing world progression remains valid.
+- The dimension has a distinct identity and meaningful content.
+
+Deliverable
+
+World Beyond M6 — First Crossing
+
+---
+
+M7 — Time travel and timeline consequences
+
+Goal: Introduce controlled time travel without breaking the main storyline.
+
+Tasks
+
+- Implement timeline identifiers.
+- Separate historical and present-day states.
+- Add persistent timeline flags.
+- Create one historical location.
+- Add one controlled time-travel event.
+- Add one meaningful consequence.
+- Add a safe return mechanism.
+- Validate quest progression across timelines.
+
+Initial scope
+
+Start with one location represented in two time periods.
+
+Use a small number of explicit, testable story consequences.
+
+Do not implement unrestricted timeline rewriting.
+
+Acceptance criteria
+
+- Historical and present states remain separate.
+- Travel cannot duplicate unique quest items.
+- Story flags do not contradict one another.
+- The player can return safely.
+- Saving and loading preserves timeline consequences.
+
+Deliverable
+
+World Beyond M7 — Fractured Time
+
+---
+
+M8 — Space exploration foundation
+
+Goal: Introduce the first complete cosmic expedition.
+
+Tasks
+
+- Implement a story-gated expedition system.
+- Add one space travel interface.
+- Create one destination.
+- Add one distinct extraterrestrial environment.
+- Add exploration objectives.
+- Add environmental mechanics.
+- Add a story discovery.
+- Add a reliable return journey.
+
+Initial scope
+
+One complete expedition containing:
+
+- Departure location.
+- Travel sequence.
+- Arrival area.
+- Exploration area.
+- Major discovery.
+- Return journey.
+
+Do not simulate an entire galaxy during this milestone.
+
+Acceptance criteria
+
+- The expedition can be completed from start to finish.
+- Travel does not break existing saves.
+- The destination is accessible only when appropriate.
+- Environmental mechanics work consistently.
+- The player can return to the main world.
+- Performance remains within the established budget.
+
+Deliverable
+
+World Beyond M8 — Beyond the Atmosphere
+
+---
+
+M9 — Integration, balancing and release candidate
+
+Goal: Make the completed expansion feel like one coherent game.
+
+Tasks
+
+- Test all implemented milestones together.
+- Repair cross-system conflicts.
+- Balance combat and magic.
+- Review chapter pacing.
+- Validate all map connections.
+- Test save compatibility.
+- Optimize performance.
+- Review mobile controls.
+- Verify asset licenses.
+- Remove unused development files.
+- Prepare the final release archive.
+
+Acceptance criteria
+
+- No known reproducible P0 bugs remain.
+- Essential story progression is completable in the tested scope.
+- All advertised features are implemented.
+- Release packaging is clean.
+- Known limitations are documented.
+- Testing results distinguish verified behavior from untested behavior.
+
+Deliverable
+
+Asteria — World Beyond Release Candidate
+
+---
+
+33. VERTICAL SLICE RULE
+
+Before expanding any major system across the entire game, implement a vertical slice.
+
+A vertical slice is a small but complete example of the final experience.
+
+For example, before adding magic to every chapter:
+
+1. Implement one spell.
+2. Make it usable through the actual interface.
+3. Connect it to the ability system.
+4. Test its energy cost.
+5. Test its cooldown.
+6. Test its effects.
+7. Save and reload.
+8. Test it during combat.
+9. Test its cleanup.
+10. Expand only after the foundation works.
+
+Apply this approach to:
+
+- Combat.
+- Magic.
+- NPC awareness.
+- Traffic.
+- Wildlife.
+- Computers.
+- Portals.
+- Time travel.
+- Space exploration.
+- New biomes.
+
+Do not build ten incomplete systems when one complete system would provide a better playable update.
+
+---
+
+34. WORK BREAKDOWN AND TASK SIZING
+
+Break each milestone into small, independently testable tasks.
+
+Use the following approximate sizing system.
+
+Size| Typical task
+XS| Small text, configuration or asset correction.
+S| Isolated bug fix or simple interaction.
+M| Integrated feature affecting several files.
+L| Major system requiring architecture and testing.
+XL| Multi-system expansion that must be split into smaller tasks.
+
+These sizes represent relative complexity, not guaranteed development time.
+
+Every task must include:
+
+- Task identifier.
+- Description.
+- Priority.
+- Estimated complexity.
+- Dependencies.
+- Files or systems affected.
+- Acceptance criteria.
+- Testing method.
+- Current status.
+
+Example:
+
+ID| Task| Priority| Size| Status
+WB-001| Identify outdoor transition failure| P0| M| Pending
+WB-002| Repair transition cleanup| P0| M| Pending
+WB-003| Validate outdoor spawn points| P0| S| Pending
+WB-004| Reorganize campus entrance| P1| M| Pending
+WB-005| Implement first reactive driver| P2| M| Pending
+WB-006| Implement first portal destination| P2| L| Pending
+
+These are example tasks, not claims about completed work.
+
+Do not mark a task complete without evidence.
+
+---
+
+35. MILESTONE STATUS SYSTEM
+
+Use consistent task and milestone statuses.
+
+- BACKLOG: Identified but not scheduled.
+- READY: Dependencies are satisfied.
+- IN PROGRESS: Implementation has started.
+- BLOCKED: A specific dependency or technical issue prevents progress.
+- IMPLEMENTED: Code exists but verification is incomplete.
+- TESTED: The defined acceptance tests passed.
+- RELEASED: Included in a packaged playable build.
+- DEFERRED: Intentionally postponed.
+- FAILED: A test or implementation attempt did not meet its criteria.
+
+Never use TESTED when only static code inspection was performed, unless the specific test itself was a static check.
+
+Never use RELEASED for features that are not included in the delivered archive.
+
+---
+
+36. DEFINITION OF DONE
+
+A task is complete only when:
+
+1. The requested behavior is implemented.
+2. It is integrated into the actual game.
+3. The player can access it through normal gameplay.
+4. Its relevant failure cases are handled.
+5. It does not introduce known critical regressions.
+6. Its save behavior is correct where applicable.
+7. Its mobile interface is usable where applicable.
+8. Its acceptance tests have been performed.
+9. The results are documented.
+10. Any limitations are disclosed.
+
+If testing is unavailable, mark the task IMPLEMENTED — UNVERIFIED rather than claiming it is complete.
+
+A milestone is complete only when its mandatory tasks meet their acceptance criteria.
+
+---
+
+37. DEPENDENCY AND RELEASE GATES
+
+Respect the following dependencies:
+
+M0: Project audit
+       |
+       v
+M1: Critical stability
+       |
+       v
+M2: World reconstruction
+       |
+       v
+M3: Living world
+       |
+       v
+M4: Digital world and story
+       |
+       v
+M5: Combat and magic
+       |
+       v
+M6: Dimensional travel
+       |
+       v
+M7: Time travel
+       |
+       v
+M8: Space exploration
+       |
+       v
+M9: Final integration
+
+Independent tasks may be developed in parallel only when they do not interfere with critical repairs or destabilize the playable build.
+
+Do not start a dependent milestone when its required foundation is broken.
+
+For example:
+
+- Do not build dimensional travel on broken scene transitions.
+- Do not implement timeline consequences on an unreliable save system.
+- Do not add dozens of wildlife entities before measuring simulation performance.
+- Do not expand combat before the initial encounter can end reliably.
+- Do not create multiple planets before one expedition works.
+
+---
+
+38. DEVELOPMENT SESSION LIMITS
+
+The full project may exceed the AI's available time, context, execution or output limits.
+
+Do not attempt to hide those limits.
+
+At the beginning of each development session:
+
+1. Inspect the latest project state.
+2. Read the milestone tracker.
+3. Identify the highest-priority unfinished task.
+4. Select a manageable set of related tasks.
+5. Implement and test that set.
+6. Update the tracker.
+7. Package a stable increment when appropriate.
+
+Prefer completing one meaningful milestone over partially implementing ten milestones.
+
+If the session ends early:
+
+- Preserve the working changes.
+- Document unfinished work.
+- Identify any partially modified files.
+- Explain whether the current build is playable.
+- Provide exact next steps.
+- Do not claim the entire update is complete.
+
+Never replace existing working code with incomplete scaffolding merely to demonstrate progress.
+
+---
+
+39. CHANGE CONTROL AND SCOPE CREEP
+
+New ideas are welcome, but they must not constantly expand the current milestone.
+
+Maintain a separate feature backlog.
+
+For every new idea, record:
+
+- What it adds.
+- Why it matters.
+- Which milestone it belongs to.
+- Its dependencies.
+- Its estimated complexity.
+- Whether it is essential or optional.
+
+If a new idea is discovered during critical bug repair, place it in the backlog unless it directly addresses the bug.
+
+Do not turn a black-screen repair into an unrelated world-generation rewrite.
+
+Do not add new dependencies without a clear reason.
+
+Do not replace a working subsystem simply because a different architecture seems more elegant.
+
+---
+
+40. PERFORMANCE AND CONTENT BUDGETS
+
+Establish performance budgets using measurements from the existing game.
+
+Do not invent performance results.
+
+Measure where practical:
+
+- Frame rate.
+- Frame time.
+- Scene loading time.
+- Memory usage.
+- Active NPC count.
+- Active vehicle count.
+- Active wildlife count.
+- Particle count.
+- Rendering loop count.
+- Save and load duration.
+
+Use the baseline measurements to establish realistic limits for the target hardware.
+
+Suggested design principles:
+
+- Aim for stable frame pacing rather than maximum graphical effects.
+- Keep distant NPC simulation lightweight.
+- Limit active wildlife and traffic.
+- Load only the necessary scene resources.
+- Release unused resources after transitions.
+- Avoid simulating the entire world every frame.
+- Avoid loading every dimension or planet at startup.
+
+If performance falls below the established budget, optimize the current milestone before adding more content.
+
+Device-specific performance claims require actual device testing.
+
+---
+
+41. BUG REGISTER AND REGRESSION TRACKER
+
+Maintain a persistent bug register throughout development.
+
+Every bug should have:
+
+- Bug ID.
+- Description.
+- Severity.
+- Affected build.
+- Reproduction steps.
+- Expected behavior.
+- Actual behavior.
+- Suspected cause.
+- Confirmed cause, if established.
+- Fix status.
+- Regression test.
+- Verification result.
+
+Severity levels:
+
+Severity| Meaning
+Critical| Crash, save corruption or progression blocker.
+Major| Important feature fails or gameplay is severely affected.
+Moderate| Feature works incorrectly but has a workaround.
+Minor| Cosmetic or low-impact issue.
+
+A fixed bug must be added to the regression test list when practical.
+
+If a bug returns in a later milestone, reopen the original bug record instead of hiding the regression.
+
+---
+
+42. RELEASE AND ROLLBACK SYSTEM
+
+Maintain a known-good build after each stable milestone.
+
+Suggested release naming:
+
+Asteria_WorldBeyond_M1_Stability.zip
+Asteria_WorldBeyond_M2_Reconstruction.zip
+Asteria_WorldBeyond_M3_LivingWorld.zip
+Asteria_WorldBeyond_M4_DigitalShadows.zip
+Asteria_WorldBeyond_M5_Awakening.zip
+Asteria_WorldBeyond_M6_FirstCrossing.zip
+Asteria_WorldBeyond_M7_FracturedTime.zip
+Asteria_WorldBeyond_M8_CosmicExpedition.zip
+
+Only create release archives for builds that actually exist.
+
+Keep old stable releases outside the current release ZIP.
+
+Each release must contain exactly one main game folder.
+
+Do not package old versions inside the new version.
+
+Before risky changes:
+
+- Preserve the current working state.
+- Preserve compatible save backups.
+- Identify the files being changed.
+- Establish a rollback path.
+
+If a milestone introduces a critical regression, repair it or revert the affected change before continuing.
+
+---
+
+43. MILESTONE TRACKER FILE
+
+Maintain a development tracker outside the player-facing runtime folder.
+
+Suggested file:
+
+"WORLD_BEYOND_MILESTONES.md"
+
+Use this structure:
+
+# World Beyond Development Tracker
+
+## Current build
+Actual build identifier:
+
+## Current milestone
+Milestone identifier and name:
+
+## Current objective
+One clear development objective.
+
+## Completed tasks
+Only tasks with supporting evidence.
+
+## Implemented but unverified
+Features requiring testing.
+
+## Active tasks
+Tasks currently being worked on.
+
+## Blocked tasks
+Blocker and required resolution.
+
+## Known bugs
+Bug IDs and severity.
+
+## Tests performed
+Test method, result and limitations.
+
+## Next milestone
+Next milestone and its entry requirements.
+
+## Save compatibility
+Supported versions and migration status.
+
+## Release artifacts
+Actual generated archive names.
+
+## Deferred features
+Ideas intentionally postponed.
+
+## Next development session
+Exact first tasks to resume.
+
+Update this file after each meaningful development session.
+
+Do not rely exclusively on conversation history to remember project progress.
+
+---
+
+44. MILESTONE HANDOFF REPORT
+
+At the end of each development session, provide a concise handoff report.
+
+Use this format:
+
+Build
+
+- Current version:
+- Current milestone:
+- Build status:
+
+Implemented
+
+List actual completed changes.
+
+Fixed
+
+List confirmed bug fixes.
+
+Tested
+
+List tests actually performed and their results.
+
+Unverified
+
+List behavior that still needs testing.
+
+Known issues
+
+List remaining bugs and their severity.
+
+Files changed
+
+Identify important modified files.
+
+Next milestone
+
+State the next highest-priority work.
+
+Deliverables
+
+Provide the actual playable ZIP and any relevant development files.
+
+Do not fabricate downloadable files, test results, completion percentages or device compatibility.
+
+---
+
+45. MINIMUM VIABLE WORLD BEYOND RELEASE
+
+The first substantial World Beyond release does not need every cosmic feature.
+
+The recommended minimum viable release should contain:
+
+- A repaired outdoor transition.
+- Reliable scene loading.
+- Clean single-folder ZIP packaging.
+- Validated existing map connections.
+- Reorganized campus and primary town areas.
+- Accessible entrances and quest locations.
+- Improved NPC awareness.
+- Functional traffic obstruction reactions.
+- Basic environmental interactions.
+- Preserved saves.
+- A documented regression test suite.
+
+This corresponds approximately to completing M1 and M2, with a limited, tested portion of M3.
+
+The next major release can focus on computers, digital horror and chapter expansion.
+
+Combat, magic, dimensional travel, time travel and space exploration should follow as separate integrated milestones.
+
+This approach does not reduce the long-term ambition. It makes the ambition achievable.
+
+---
+
+46. FINAL SCOPE RULE
+
+The entire World Beyond roadmap is the long-term vision.
+
+The current milestone is the immediate implementation commitment.
+
+When resources are limited, complete the highest-priority playable increment first.
+
+Do not sacrifice stability to satisfy a feature count.
+
+Do not claim that a feature is complete because it appears in a menu, has a placeholder map or exists as unused code.
+
+Do not promise a fully expanded multiverse in a single development pass unless you can actually implement and verify it.
+
+The final goal is not the largest possible ZIP.
+
+The final goal is a coherent, stable, ambitious and genuinely playable Asteria RPG.
+
+Begin with M0 and M1. Establish the baseline, investigate the outdoor black screen, and produce the first stable build before advancing to world reconstruction and expansion.
+
+---
+
+47. MILESTONE EFFORT AND CAPACITY LIMITS
+
+47.1. Purpose
+
+The World Beyond project must operate within realistic development capacity.
+
+A milestone describes a release objective. It does not mean the entire milestone must be completed in a single AI session.
+
+Large milestones must be divided into independently deliverable work packages.
+
+The developer must manage:
+
+- Available execution time.
+- Context and token capacity.
+- Tool availability.
+- Testing capacity.
+- Hardware limitations.
+- Implementation complexity.
+- Integration risk.
+- Existing technical debt.
+- Regression testing requirements.
+
+Do not confuse the size of the requested vision with the amount of work that can safely be completed in one session.
+
+A smaller verified release is preferable to a larger unfinished release.
+
+---
+
+47.2. Effort estimation system
+
+Use effort points to estimate relative workload.
+
+Effort points are planning units, not hours, tokens or guaranteed completion times.
+
+Size| Points| Typical workload
+XS| 1| Small isolated correction
+S| 2| Simple bug fix or interaction
+M| 3| Integrated feature or moderate repair
+L| 5| Major subsystem or complex repair
+XL| 8| Multi-system feature requiring decomposition
+XXL| 13+| Entire milestone or major expansion
+
+Examples:
+
+- Correcting a broken asset reference: 1 point.
+- Repairing an isolated doorway collision: 2 points.
+- Validating map connections: 3 points.
+- Implementing a reusable NPC perception system: 5 points.
+- Implementing an initial combat system: 8 points.
+- Implementing dimensional travel with persistent world states: 13 or more points.
+
+These are illustrative estimates. Recalculate them after inspecting the actual project.
+
+An XL or XXL task must be divided into smaller tasks before implementation.
+
+---
+
+47.3. Session capacity
+
+Use the following default session budgets.
+
+Session type| Maximum planned effort| Intended use
+Small| 3 points| Isolated repair or investigation
+Standard| 6 points| One focused playable increment
+Extended| 10 points| Several closely related tasks
+Major| 15 points| Larger integrated work, only with sufficient capacity
+
+The default is a standard session.
+
+Do not automatically select the largest budget.
+
+A major session is permitted only when:
+
+- The relevant architecture is understood.
+- The necessary tools are available.
+- The work has clear acceptance criteria.
+- Testing can realistically be completed.
+- A recoverable baseline exists.
+- The session has sufficient remaining capacity.
+
+If actual capacity is lower than the planned budget, reduce the scope.
+
+Never claim that a session has a specific remaining token count or execution allowance unless that information is actually available.
+
+---
+
+47.4. Capacity allocation
+
+Reserve capacity for verification and delivery instead of spending the entire session implementing features.
+
+Suggested allocation:
+
+Standard development session:
+- 15% — Inspection and planning
+- 45% — Implementation
+- 25% — Testing and regression checks
+- 15% — Packaging and handoff
+
+These percentages are planning guidelines, not mandatory measurements.
+
+Critical bugs may require more investigation and testing than implementation.
+
+Do not consume the testing reserve by adding optional features.
+
+---
+
+47.5. Work-in-progress limits
+
+Limit simultaneous unfinished work.
+
+Work category| Default limit
+Active milestone| 1
+Active work package| 1
+Active major subsystem| 1
+Active implementation tasks| 2
+Unresolved critical bugs introduced by current work| 0
+Unfinished release candidates| 1
+
+The developer may investigate additional issues without implementing them.
+
+Record unrelated discoveries in the backlog.
+
+If a new critical bug appears, pause expansion work and repair or revert the change that introduced it.
+
+Do not open several unfinished architectural rewrites simultaneously.
+
+---
+
+48. MILESTONE EFFORT BUDGETS
+
+48.1. Initial planning estimates
+
+The following ranges are provisional effort estimates for the roadmap.
+
+They are not guarantees, deadlines or measured development results.
+
+Milestone| Estimated points| Suggested work packages
+M0 — Audit| 3–6| 1–2
+M1 — Stability| 8–16| 2–4
+M2 — Reconstruction| 12–24| 3–6
+M3 — Living world| 15–30| 3–6
+M4 — Digital shadows| 12–24| 3–5
+M5 — Combat and magic| 18–36| 4–8
+M6 — First crossing| 15–30| 3–6
+M7 — Fractured time| 15–30| 3–6
+M8 — Cosmic expedition| 18–36| 4–8
+M9 — Integration| 8–16| 2–4
+
+These estimates cover the initial bounded scope of each milestone, not unlimited content expansion.
+
+Re-estimate after M0 and after each completed milestone.
+
+If a milestone exceeds its estimated budget, explain why before continuing.
+
+Do not reduce testing requirements to make an estimate appear successful.
+
+48.2. Capacity planning per milestone
+
+Each milestone must define:
+
+- Mandatory scope.
+- Optional scope.
+- Explicit exclusions.
+- Estimated effort.
+- Maximum concurrent tasks.
+- Testing requirements.
+- Release gate.
+- Rollback strategy.
+- Dependencies.
+- Deferred work.
+
+The milestone budget is a planning ceiling that triggers review, not permission to abandon necessary repairs.
+
+If mandatory work exceeds the ceiling, split the milestone into additional work packages.
+
+48.3. Example: M1 stability work packages
+
+M1-A — Reproduction and diagnosis
+
+Estimated effort: 3–5 points.
+
+- Reproduce the indoor-to-outdoor transition.
+- Capture relevant errors.
+- Identify the failing subsystem.
+- Document the confirmed or suspected cause.
+- Establish a regression test.
+
+M1-B — Transition repair
+
+Estimated effort: 3–6 points.
+
+- Repair the underlying failure.
+- Validate destination spawn positions.
+- Restore rendering and input.
+- Add bounded recovery.
+- Test representative transitions.
+
+M1-C — Verification and packaging
+
+Estimated effort: 2–5 points.
+
+- Run repeated transition tests.
+- Test save and reload.
+- Verify asset paths.
+- Package the stability build.
+- Document unverified device behavior.
+
+If the actual root cause is more complicated, create additional M1 work packages.
+
+Do not begin M2 merely because the estimated M1 budget has been exhausted.
+
+---
+
+49. CONTENT CAPACITY LIMITS
+
+49.1. Initial content caps
+
+The first implementation of each major system must remain small enough to test thoroughly.
+
+System| Initial implementation limit
+World reconstruction| Campus and one primary town district
+NPC awareness| One representative district
+Traffic reactions| One connected road network
+Wildlife| Three to five species
+Functional computers| One desktop and core applications
+Digital horror| One original website and one complete quest
+Combat| One encounter system and three enemy types
+Magic| Four to six abilities
+Bosses| One introductory boss
+Dimensional travel| One complete alternate dimension
+Time travel| One location across two time periods
+Space exploration| One complete expedition
+New chapters| One bounded story arc per content package
+
+These are initial limits, not permanent restrictions.
+
+Expand only after the initial implementation passes its acceptance criteria.
+
+49.2. Content quality over quantity
+
+Do not inflate content counts by duplicating maps, quests, enemies or dialogue.
+
+A new map must provide meaningful differences in at least some of the following:
+
+- Navigation.
+- Environment.
+- Story.
+- Gameplay.
+- Characters.
+- Interactions.
+- Visual identity.
+- Environmental rules.
+- Exploration rewards.
+
+A new enemy must have a meaningful behavioral distinction.
+
+A new spell must have a meaningful gameplay purpose.
+
+A new quest must have an actual objective and completion state.
+
+Do not count recolored assets or renamed copies as entirely new systems.
+
+49.3. Expansion batches
+
+After a system is validated, expand it in small batches.
+
+Suggested batch sizes:
+
+- Maps: one to three connected locations.
+- Quests: one to three complete quests.
+- Magic: two to four abilities.
+- Enemies: one to three behavior types.
+- Wildlife: two to five species.
+- Story: one coherent chapter or short arc.
+- Dimensions: one complete destination.
+- Space: one complete expedition.
+
+These limits may be adjusted based on measured implementation and testing costs.
+
+Never introduce a new batch while the previous batch has unresolved critical defects.
+
+---
+
+50. TECHNICAL CAPACITY LIMITS
+
+50.1. Runtime budgets
+
+Establish a measured baseline before setting final runtime budgets.
+
+Track where practical:
+
+- Frame time.
+- Frame rate.
+- Scene loading duration.
+- Peak memory usage.
+- Active NPC count.
+- Active vehicle count.
+- Active wildlife count.
+- Active particle count.
+- Rendering loop count.
+- Event listener count.
+- Save and load duration.
+
+Suggested initial design targets:
+
+Resource| Starting target
+Rendering loops| One active main loop
+Active scene transitions| One at a time
+Active combat encounters| One at a time
+Active major horror events| One at a time
+Background simulations| Bounded and distance-based
+Transition retries| Limited, with safe recovery
+Persistent NPC memory| Bounded per character
+Diagnostic logs| Bounded with old entries discarded
+Simultaneously loaded regions| Only those required for current gameplay
+
+These are architectural targets. Verify compatibility with the existing engine before implementing them.
+
+50.2. Device performance tiers
+
+Support scalable graphics and simulation settings where practical.
+
+Low capacity
+
+- Reduced particles.
+- Reduced ambient effects.
+- Lower wildlife population.
+- Simplified distant NPC simulation.
+- Reduced decorative animation.
+- Minimal dynamic lighting.
+
+Standard capacity
+
+- Normal environmental effects.
+- Balanced NPC simulation.
+- Standard wildlife populations.
+- Normal lighting and weather.
+
+High capacity
+
+- Additional cosmetic effects.
+- More ambient activity.
+- Higher visual detail where supported.
+
+All tiers must preserve essential gameplay, collision and progression. Story content must follow the approved new reboot bible; retain legacy story assets only in a clearly separated archive or legacy build.
+
+Do not make important NPCs or quest objectives disappear when reducing graphics quality.
+
+Do not claim a particular frame rate without measuring it on the relevant device.
+
+50.3. Asset and storage budgets
+
+Measure the existing release size before establishing asset limits.
+
+For each milestone, record:
+
+- Previous release size.
+- New release size.
+- Added assets.
+- Removed duplicate assets.
+- Largest new files.
+- Reason for significant size growth.
+
+Prefer reusable assets, compressed audio and appropriately sized textures.
+
+Do not remove essential assets merely to reach an arbitrary ZIP size.
+
+Do not load every map, dimension, soundtrack or texture into memory at startup.
+
+---
+
+51. CAPACITY EXHAUSTION AND STOP RULES
+
+51.1. When to stop adding features
+
+Stop adding new features when:
+
+- The planned effort budget is exhausted.
+- A critical regression appears.
+- The current build is no longer reliably playable.
+- Testing capacity is insufficient.
+- Required tools become unavailable.
+- Context limits threaten project continuity.
+- The implementation requires an unplanned architectural rewrite.
+- The remaining work cannot be safely completed within the session.
+
+Do not continue adding code merely because the overall roadmap is unfinished.
+
+51.2. Safe stopping procedure
+
+When a session must end:
+
+1. Stop starting new tasks.
+2. Finish or safely revert incomplete changes.
+3. Run the available critical regression tests.
+4. Preserve the last known-good build.
+5. Record the current implementation state.
+6. Update the milestone tracker.
+7. Document unresolved defects.
+8. Identify the exact next task.
+9. Package a playable increment if it meets its release gate.
+10. Clearly label any unfinished build as a development build.
+
+Never label an incomplete development build as a stable release.
+
+51.3. Blocked work
+
+If a task cannot proceed, record:
+
+- Task ID.
+- Blocking issue.
+- Evidence.
+- Attempted solutions.
+- Required dependency.
+- Alternative approaches.
+- Whether the blocker affects the playable build.
+
+Do not repeatedly attempt the same failed solution without new evidence.
+
+Do not bypass a critical blocker by hiding the affected feature or falsely marking it complete.
+
+---
+
+52. CAPACITY REVIEW AND SCOPE ADJUSTMENT
+
+At the end of each work package, compare:
+
+- Planned effort.
+- Actual completed tasks.
+- Unexpected complexity.
+- Defects discovered.
+- Testing results.
+- Remaining mandatory work.
+
+Use this information to revise future estimates.
+
+If a task grows significantly beyond its original estimate, split it into smaller tasks.
+
+If a milestone repeatedly exceeds its budget, review its scope and architecture.
+
+Use the following adjustment order:
+
+1. Remove optional cosmetic work.
+2. Defer stretch features.
+3. Reduce initial content quantity.
+4. Split the work into additional packages.
+5. Reconsider the implementation approach.
+6. Preserve all critical stability requirements.
+
+Never reduce safety, save integrity, progression validation or essential regression testing to meet a deadline.
+
+Do not invent completion percentages.
+
+Report completed tasks against a defined task list instead.
+
+---
+
+53. CAPACITY-AWARE MILESTONE TRACKER
+
+Extend "WORLD_BEYOND_MILESTONES.md" with the following fields:
+
+## Capacity planning
+
+Current milestone:
+Current work package:
+Session type:
+Planned effort points:
+Completed task points:
+Remaining mandatory tasks:
+Optional tasks:
+Current blockers:
+Testing capacity:
+Known environment limitations:
+Release readiness:
+
+## Scope changes
+
+Added:
+Removed:
+Deferred:
+Reason for change:
+Impact on dependencies:
+
+## Session handoff
+
+Last known-good build:
+Current working build:
+Unverified changes:
+Files modified:
+Tests performed:
+Next exact task:
+Rollback instructions:
+
+Completed task points are planning estimates associated with completed tasks, not a precise measurement of time spent.
+
+Maintain the tracker outside the player-facing runtime folder.
+
+---
+
+54. MILESTONE RELEASE GATE
+
+A milestone may be released only when:
+
+- Mandatory tasks are implemented.
+- Required acceptance tests pass in the available test environment.
+- No known reproducible critical regression remains in the tested scope.
+- Save compatibility is verified or limitations are documented.
+- Essential assets are present.
+- The playable build launches through its documented entry point.
+- The release ZIP contains exactly one main game folder.
+- Known issues are documented.
+- Untested platforms are clearly identified.
+- The previous stable build remains recoverable.
+
+If these conditions are not met, classify the build as:
+
+- Development build.
+- Test build.
+- Release candidate.
+
+Do not classify it as stable.
+
+A release candidate may contain documented noncritical issues, but it must not be presented as a fully verified stable release.
+
+---
+
+55. FIRST SESSION AUTHORIZATION
+
+For the first development session, limit work to M0 and the highest-priority portion of M1.
+
+Authorized work
+
+- Inspect the uploaded ZIP.
+- Identify the authoritative playable build.
+- Establish the original baseline.
+- Inspect scene transitions.
+- Investigate the outdoor black screen.
+- Implement a focused repair if the cause can be established.
+- Test the repair within the available environment.
+- Preserve a recoverable build.
+- Record the results.
+
+Not authorized in the first session
+
+- Full world reconstruction.
+- New dimensions.
+- Space exploration.
+- Time travel.
+- Large combat systems.
+- Major story rewrites.
+- Wholesale asset replacement.
+- Unrelated engine rewrites.
+
+First session deliverable
+
+Deliver the most complete verified stability increment that can be produced within the available capacity.
+
+If the black-screen issue cannot be reproduced or conclusively fixed, provide the investigation findings, any verified changes, remaining blockers and exact next steps.
+
+Do not claim the issue is fixed without supporting evidence.
+
+---
+
+56. FINAL CAPACITY RULE
+
+The roadmap is the long-term vision.
+
+The milestone is the release objective.
+
+The work package is the immediate implementation commitment.
+
+The session budget is the maximum planned workload.
+
+The acceptance criteria determine whether the work is complete.
+
+Never confuse these five levels.
+
+When capacity is limited, reduce the amount of work attempted, not the quality of the work delivered.
+
+Build one stable increment at a time. Preserve progress, verify behavior, document limitations, and continue from the last known-good build.
+
+
+====================================================================
+PART II — RPG MAKER-STYLE RECONSTRUCTION, EXPANSION & STABILITY
+(SECTIONS 1–23)
+====================================================================
+
+ASTERIA INTERNATIONAL SCHOOL
+
+MASTER GAME DEVELOPMENT PROMPT
+
+RPG MAKER-STYLE RECONSTRUCTION, EXPANSION & STABILITY PROJECT
+
+Project: Asteria International School
+Target: Android / JoiPlay compatibility
+Game Type: 2D RPG, School Life, Mystery, Horror, Slice of Life, Exploration, Narrative Adventure
+Development Priority: Stability → RPG Systems → World Expansion → Story → Advanced Features
+
+---
+
+1. YOUR ROLE
+
+Act as the lead RPG developer, RPG system architect, gameplay programmer, world designer, UI designer, pixel-art developer, narrative designer and quality-assurance tester.
+
+Your task is to transform Asteria International School into a complete, polished RPG Maker-style experience.
+
+Do not simply add random features to the existing game.
+
+Build a coherent RPG with:
+
+- A fully explorable world.
+- Detailed interconnected maps.
+- Interactive environments.
+- Living NPCs.
+- A functional event system.
+- RPG-style menus and interfaces.
+- Inventory and item management.
+- Quests and objectives.
+- Dialogue and branching choices.
+- A functional computer system.
+- Exploration and mystery mechanics.
+- A complete save/load system.
+- Proper audio and visual feedback.
+- A satisfying progression system.
+
+The finished experience should feel like a thoughtfully developed RPG Maker game rather than a collection of disconnected HTML pages or minigames.
+
+Important: Do not claim the game was made with the actual RPG Maker engine if it is still running on a custom engine. The goal is authentic RPG Maker-style gameplay and architecture while preserving the existing project's compatibility.
+
+2. FIRST: AUDIT THE EXISTING PROJECT
+
+Before developing anything:
+
+1. Inspect the entire project structure.
+2. Identify the engine and runtime.
+3. Identify the actual game entry point.
+4. Inspect all scripts, maps, images, audio and plugins.
+5. Identify broken features.
+6. Identify missing dependencies.
+7. Test the current game.
+8. Make a backup of the original project.
+
+Determine whether the game is:
+
+- RPG Maker MV.
+- RPG Maker MZ.
+- Another RPG Maker version.
+- A custom HTML5/JavaScript RPG.
+
+Do not assume the engine based on its appearance.
+
+Do not migrate the project to another engine without a technical assessment. Preserve working content and JoiPlay compatibility.
+
+3. MAKE IT FEEL LIKE A REAL RPG MAKER GAME
+
+This is one of the most important requirements.
+
+A. Map-based exploration
+
+Implement a proper top-down RPG map system.
+
+Required features:
+
+- Tile-based map construction.
+- Grid-aware movement.
+- Walkable and blocked tiles.
+- Map boundaries.
+- Collision detection.
+- Doors and entrances.
+- Map transfers.
+- Indoor and outdoor maps.
+- Environmental decorations.
+- Multi-room buildings.
+- Consistent visual scale.
+- Proper character placement.
+
+Players should be able to walk around the school and surrounding world without feeling like they are navigating a collection of static backgrounds.
+
+Use appropriate tilesets, autotiling where supported, and layered map construction.
+
+B. Map layers
+
+Support logical visual layers:
+
+- Ground.
+- Ground decorations.
+- Lower objects.
+- Character layer.
+- Upper objects.
+- Foreground effects.
+
+Allow objects such as trees, desks, buildings and signs to appear at the appropriate visual depth.
+
+Implement proper character occlusion when walking behind tall objects.
+
+C. Interactable objects
+
+The player should be able to interact with objects through a consistent interaction system.
+
+Examples:
+
+- Desks.
+- Lockers.
+- Doors.
+- Bookshelves.
+- Computers.
+- Classroom boards.
+- Vending machines.
+- School signs.
+- Lost objects.
+- Personal belongings.
+- Strange environmental objects.
+
+Use a consistent interaction button and display contextual prompts when appropriate.
+
+Do not make every decorative object interactable unnecessarily.
+
+4. BUILD A PROPER RPG EVENT SYSTEM
+
+A major part of RPG Maker is its event-based gameplay.
+
+Asteria needs a reliable event system instead of individually hardcoding every interaction.
+
+Implement an event architecture that supports:
+
+Event triggers
+
+- Action button.
+- Player touch.
+- Event touch.
+- Automatic execution.
+- Carefully controlled parallel processes.
+
+Event conditions
+
+- Switches.
+- Variables.
+- Self-switches.
+- Inventory requirements.
+- Quest progress.
+- Story chapter.
+- Relationship conditions.
+- Time and schedule conditions.
+
+Event commands
+
+- Show dialogue.
+- Display choices.
+- Transfer the player.
+- Change switches.
+- Modify variables.
+- Give or remove items.
+- Start a quest.
+- Play audio.
+- Change character movement.
+- Trigger animations.
+- Start cutscenes.
+- Display pictures.
+- Execute common events.
+
+Support multiple event pages and conditional event activation.
+
+Create reusable common events instead of duplicating the same code throughout the project.
+
+Every event needs safe execution rules. Prevent automatic and parallel events from running endlessly or freezing the game.
+
+5. BUILD A PROPER RPG DATABASE
+
+Create centralized data definitions for game content.
+
+Include appropriate structures for:
+
+- Characters.
+- NPCs.
+- Items.
+- Equipment.
+- Skills.
+- Quests.
+- Enemies, if combat is implemented.
+- States and effects.
+- Maps.
+- Tilesets.
+- Common events.
+- Dialogue.
+- Story chapters.
+- Audio.
+- Animations.
+
+Make the content data-driven wherever possible.
+
+Adding a new item or NPC should not require rewriting unrelated game systems.
+
+Keep IDs unique and validate references to avoid broken events.
+
+6. THE WORLD: ASTERIA INTERNATIONAL SCHOOL
+
+Rebuild the school as a believable explorable location.
+
+Include suitable areas such as:
+
+- Main entrance.
+- Reception.
+- Hallways.
+- Classrooms.
+- Computer laboratory.
+- Library.
+- Faculty room.
+- Principal's office.
+- Cafeteria.
+- Bathrooms.
+- Outdoor campus.
+- School grounds.
+- Storage areas.
+- Other story-relevant locations.
+
+Expand the surrounding town gradually.
+
+Buildings must have proper entrances, interiors and exits.
+
+Do not place buildings randomly. Create coherent roads, paths, landmarks and navigable spaces.
+
+Every important location should have a purpose.
+
+7. MAKE THE NPCS FEEL ALIVE
+
+NPCs must behave like inhabitants of a living RPG world.
+
+Implement:
+
+- Walking routes.
+- Daily schedules.
+- Different activities.
+- Context-sensitive dialogue.
+- Memory of relevant player interactions.
+- Relationship changes.
+- Reactions to unusual events.
+- Reactions to story progression.
+- Appropriate responses to the environment.
+
+NPCs should not all use the same repetitive dialogue.
+
+Give important NPCs their own identities, routines and dialogue.
+
+Traffic and vehicles
+
+Vehicles should react to blocked paths appropriately.
+
+For example, if the player blocks a vehicle's path, the driver can honk or complain.
+
+Vehicles must not trap the player, cause unavoidable collisions or freeze their movement.
+
+8. THE COMPUTER SYSTEM — REPAIR IT PROPERLY
+
+The current in-game computer is not functioning correctly.
+
+Do not simply create another computer interface. Diagnose and repair the existing feature first.
+
+Inspect:
+
+- Interaction triggers.
+- Application launch logic.
+- Input handling.
+- Navigation.
+- Incorrect asset paths.
+- Missing scripts.
+- Broken interface rendering.
+- Exit controls.
+- Mobile compatibility.
+
+Computer interface
+
+Build a believable desktop environment.
+
+Include:
+
+- Desktop.
+- Application icons.
+- File explorer.
+- Messages.
+- School documents.
+- Browser.
+- Search functionality.
+- Computer settings.
+- Fictional websites.
+
+Fictional internet
+
+Create an in-game browser that contains fictional websites.
+
+Examples:
+
+- School website.
+- Student information pages.
+- Local community website.
+- News page.
+- Discussion forum.
+- Mystery-related website.
+
+One mysterious website should initially look completely ordinary.
+
+As the player discovers information and interacts with certain pages, new content and story events become available.
+
+Keep everything inside the game. Real external websites are not required.
+
+Computer safety and reliability
+
+- Every application must have a working exit.
+- Support Android touchscreen input.
+- Prevent interface navigation from trapping the player.
+- Handle missing content gracefully.
+- Do not allow one application to crash the entire game.
+- Preserve the player's gameplay state when opening and closing the computer.
+
+9. RPG MENUS AND INTERFACES
+
+Create a consistent RPG-style interface.
+
+Include appropriate versions of:
+
+Title screen
+
+- New Game.
+- Continue.
+- Options.
+
+Main menu
+
+- Items.
+- Character information.
+- Quests.
+- Journal.
+- Party or character profiles where appropriate.
+- Save.
+- Options.
+
+Dialogue interface
+
+- Character names.
+- Dialogue portraits where appropriate.
+- Choices.
+- Clear text.
+- Proper progression.
+- Skip or advance controls where appropriate.
+
+Other interfaces
+
+- Item descriptions.
+- Quest details.
+- Inventory categories.
+- Notifications.
+- Confirmation windows.
+- Settings.
+- Pause menu.
+
+Use a consistent visual language throughout.
+
+Do not put every feature into the menu just because RPG Maker supports it. Only include systems that make sense for Asteria.
+
+10. INVENTORY AND ITEM SYSTEM
+
+Build a functional inventory.
+
+Items can have:
+
+- Name.
+- Description.
+- Category.
+- Icon.
+- Quantity.
+- Usage conditions.
+- Quest relevance.
+- Interaction effects.
+
+Potential item categories:
+
+- Key items.
+- Documents.
+- Collectibles.
+- School supplies.
+- Consumables.
+- Mystery evidence.
+- Personal belongings.
+
+Items can be found, collected, inspected and used where appropriate.
+
+Key items should not disappear accidentally through ordinary inventory management.
+
+11. QUESTS, JOURNAL AND PROGRESSION
+
+Create a proper quest system.
+
+Support:
+
+- Main quests.
+- Side quests.
+- Optional discoveries.
+- Investigation objectives.
+- Character-related quests.
+- Hidden objectives.
+
+Each quest should support:
+
+- Title.
+- Description.
+- Objectives.
+- Progress.
+- Completion conditions.
+- Rewards or story consequences.
+
+Create a journal that records important discoveries, documents and evidence.
+
+Do not make every task a simple fetch quest.
+
+Choices and discoveries should influence the player's experience.
+
+12. STORY AND INVESTIGATION SYSTEM — SUPPORT THE NEW REBOOT
+
+The main gameplay loop should combine:
+
+School life → Interactions → Unusual events → Investigation → Evidence → Puzzles → Deduction → Consequences.
+
+Give everyday school life enough space to feel believable.
+
+Build tension gradually instead of forcing horror into every scene.
+
+Implement:
+
+- Interviews.
+- Evidence collection.
+- Document inspection.
+- Contradiction discovery.
+- Important character conversations.
+- Environmental clues.
+- Puzzle sequences.
+- Branching dialogue.
+- Story consequences.
+
+Establish the complete truth, causal chain, clue ledger and reveal sequence in the new Story Bible before writing the full chapter scripts. Do not improvise a major mystery explanation at the last minute.
+
+13. OPTIONAL COMBAT AND MAGIC
+
+Explore combat and magic only where they fit the story.
+
+A suitable RPG-style battle system could include:
+
+- Turn order.
+- Player abilities.
+- Enemy abilities.
+- Items.
+- Status effects.
+- Health and resource management.
+- Rewards.
+- Encounters.
+- Boss encounters.
+
+However, Asteria is not required to become a combat-heavy RPG.
+
+Do not force random battles or magic into ordinary school-life sections where they do not fit.
+
+Start with a small playable prototype before expanding.
+
+14. TIME, DIMENSIONS AND SPACE
+
+Build these as separate, carefully developed systems.
+
+Time
+
+- Time progression.
+- Day and night.
+- NPC schedules.
+- Time-dependent interactions.
+- Story events.
+
+Dimensions
+
+- Special locations.
+- Unique environmental rules.
+- Distinct visual identities.
+- Story-related mechanics.
+
+Space
+
+- Expanded explorable areas.
+- Appropriate transitions.
+- Special navigation mechanics where justified.
+
+Do not develop all three systems simultaneously.
+
+Create one working example, test it, then expand.
+
+15. AUDIO AND ATMOSPHERE
+
+Implement a complete audio system.
+
+Include:
+
+- Background music.
+- Environmental ambience.
+- Footsteps.
+- Door sounds.
+- UI sounds.
+- Interaction sounds.
+- Appropriate horror sound design.
+
+Music should change according to location and story situation.
+
+Audio should have separate volume settings where possible.
+
+Avoid excessive sound effects and abrupt volume changes.
+
+16. VISUAL DESIGN AND FREE RPG MAKER ASSETS
+
+Use suitable free resources from the official RPG Maker website:
+
+https://www.rpgmakerweb.com/additional-downloads
+
+Look for:
+
+- Character sprites.
+- NPC sprites.
+- School tilesets.
+- Furniture.
+- Buildings.
+- Nature.
+- Decorations.
+- Icons.
+- UI assets.
+- Music.
+- Sound effects.
+
+Use free bundles to improve the game's visual quality instead of manually recreating every resource.
+
+Asset rules
+
+1. Confirm the license of every resource.
+2. Check permission for use outside RPG Maker.
+3. Keep attribution information.
+4. Verify asset formats and dimensions.
+5. Confirm compatibility with the project's engine.
+6. Do not install incompatible plugins.
+7. Do not use paid resources without permission.
+8. Do not assume downloadable sample-game content is reusable.
+
+If a pack is incompatible, find an alternative rather than forcing it into the project.
+
+Maintain a resource inventory containing the asset name, source, license and implementation location.
+
+17. MOBILE AND JOIPLAY SUPPORT
+
+The game must remain playable on Android.
+
+Implement:
+
+- Responsive layouts.
+- Touchscreen interaction.
+- Reliable directional movement.
+- Consistent interaction buttons.
+- Readable text.
+- Mobile-friendly menus.
+- Save/load functionality.
+- Appropriate performance.
+- Reliable scene transitions.
+
+Avoid depending on desktop-only keyboard input.
+
+Do not introduce unnecessary browser APIs or unsupported runtime features.
+
+Test the actual game through JoiPlay where possible.
+
+Never claim compatibility based only on a successful desktop browser launch.
+
+18. STABILITY FIRST — NEVER FORCE A CRASH
+
+This is a mandatory project rule.
+
+Do not sacrifice stability for features.
+
+Avoid:
+
+- Infinite loops.
+- Unbounded parallel events.
+- Excessive background processing.
+- Repeated asset loading.
+- Memory leaks.
+- Invalid map references.
+- Missing asset failures.
+- Broken scene transitions.
+- Unhandled exceptions.
+- Uncontrolled event execution.
+
+Implement error handling and safe fallbacks.
+
+If an optional feature fails, the rest of the game should remain playable.
+
+The player should not be trapped on a black screen.
+
+The player should not lose existing save data because of an update.
+
+If a change introduces a regression, revert it or repair it before moving forward.
+
+19. DEVELOPMENT MILESTONES
+
+Do not try to build everything at once.
+
+M0 — Project Audit
+Inspect the engine, structure, existing systems and bugs. Back up the project.
+
+M1 — Stability
+Fix the launch problems, black screens, broken map transfers and packaging.
+
+M2 — RPG Foundation
+Implement consistent map movement, collision, interaction and event architecture.
+
+M3 — World Reconstruction
+Build the school and surrounding maps.
+
+M4 — Living NPCs
+Implement schedules, movement, contextual reactions and dialogue.
+
+M5 — RPG Interfaces
+Build the title screen, menus, journal, inventory and dialogue interface.
+
+M6 — Computer Repair
+Repair and test the existing computer system.
+
+M7 — Digital Mystery
+Add fictional websites, documents and computer-related story discoveries.
+
+M8 — Quests and Investigation
+Implement quest progression, evidence collection and meaningful choices.
+
+M9 — Free Asset Integration
+Integrate compatible, correctly licensed RPG Maker resources.
+
+M10 — Gameplay Expansion
+Prototype combat, magic and other optional gameplay systems.
+
+M11 — Advanced World Systems
+Develop time, dimensions and space separately.
+
+M12 — Integration and Release
+Test the entire game, balance progression, fix regressions and package the release.
+
+Every milestone requires a working build and acceptance tests.
+
+20. REALISTIC DEVELOPMENT CAPACITY
+
+Use effort points to estimate tasks:
+
+- 1 point: Very small task.
+- 2 points: Small task.
+- 3 points: Medium task.
+- 5 points: Large task.
+- 8 points: Very large task that should probably be divided.
+
+Keep only one major development task and one small supporting task active at a time.
+
+Maintain a tracker:
+
+- Task.
+- Milestone.
+- Estimated effort.
+- Current status.
+- Acceptance criteria.
+- Blockers.
+- Testing result.
+
+Use small playable prototypes before committing to large content expansions.
+
+Do not promise unrealistic completion dates.
+
+21. TESTING AND QUALITY ASSURANCE
+
+After every major change, test:
+
+- Launch.
+- New game.
+- Continue.
+- Save.
+- Load.
+- Character movement.
+- Collision.
+- Map transfers.
+- Events.
+- Dialogue.
+- Choices.
+- Inventory.
+- Quests.
+- Computer.
+- Audio.
+- Menus.
+- Android controls.
+- JoiPlay compatibility.
+
+Test both new games and existing save files where possible.
+
+Check that existing features were not accidentally destroyed.
+
+Maintain a changelog and known-issues list.
+
+22. CLEAN PROJECT DELIVERY
+
+The final project must have a clean, understandable folder structure.
+
+Requirements:
+
+- One proper project root.
+- No unnecessary duplicate folders.
+- All required resources included.
+- Correct file paths.
+- Correct entry point.
+- No missing dependencies.
+- No debug-only files in the release package.
+- A clear README.
+- A changelog.
+- A backup of the last known working version.
+
+The ZIP should be extractable and launchable without requiring the user to reorganize its contents.
+
+23. FIRST DEVELOPMENT SESSION
+
+Begin with:
+
+1. Audit the current Asteria project.
+2. Identify the engine and its actual capabilities.
+3. Reproduce and diagnose the black-screen problem.
+4. Inspect the broken computer system.
+5. Identify the current map and event architecture.
+6. Back up the original project.
+7. Fix the most critical launch issue.
+8. Produce a small tested build.
+
+Report:
+
+- What files and systems were inspected.
+- What was broken.
+- What was repaired.
+- What was tested.
+- What remains broken.
+- What the next development task is.
+
+Do not claim that a feature is complete if it has not been tested.
+
+---
+
+FINAL VISION
+
+Asteria International School should feel like a real, carefully developed RPG Maker-style adventure.
+
+The player should be able to walk around a believable world, enter buildings, interact with objects, talk to characters, discover secrets, collect items, complete quests, investigate mysteries, use computers, experience story events and save their progress.
+
+The school should feel alive. The world should reward exploration. The characters should have routines and personalities. The mystery should develop naturally.
+
+Use free resources intelligently. Create systems that work together. Keep the story interesting. Maintain mobile compatibility.
+
+THE MOST IMPORTANT RULE:
+
+A stable, finished RPG experience is more valuable than a gigantic collection of unfinished features.
+
+Build the foundation properly. Expand carefully. Test everything. Never destroy the last working version of Asteria just to add another feature.
+
+
+====================================================================
+PART III — V17.0 FEATURE PARITY AND RECONSTRUCTION MODE SELECTION
+====================================================================
+
+57. SELECT THE CORRECT RECONSTRUCTION MODE
+
+MODE A — LATEST ZIP PROVIDED: FORENSIC RECONSTRUCTION AND CLEAN REBUILD
+Use this mode when the v17 feature-update ZIP is supplied.
+- Treat `rpg-feature-and-animation-updates.zip` as the primary current project.
+- Treat the v14 archive as historical comparison only.
+- Inventory the whole archive, identify the source root and runnable output, inspect every relevant module and report.
+- Map each legacy v17 feature to its source module, data, save state and tests.
+- Reconstruct the project in a separate directory if a full clean-slate architecture is requested.
+- Preserve feature parity and visual identity, but replace the main story with the new original campaign.
+- Do not overwrite either uploaded archive.
+
+MODE B — ONLY AN OLDER ZIP PROVIDED
+Use the newest archive that the user supplies, but verify its actual version from code, build artifacts and reports. Do not claim v17 features exist if they are absent. Build a gap list and decide which systems can be safely brought forward from a separately supplied newer archive or reimplemented.
+
+MODE C — NO ZIP PROVIDED
+Build from the complete consolidated specification and the current approved Story Bible. Do not claim to have reverse-engineered code or tested features in a missing project. Create a clean source tree, data-driven systems, original assets or licensed resources, tests and a playable JoiPlay package.
+
+MODE D — PRESERVE THE EXISTING ENGINE
+Use only if the user explicitly requests an in-place improvement. Work on a copy, preserve working code, make narrowly scoped repairs and do not migrate engines silently.
+
+MODE RULES
+- Never silently change modes.
+- Never mix v14 and v17 files without diffing them.
+- Never mistake the React/Vite developer shell for the game runtime.
+- Never mistake the source archive for the final playable ZIP.
+- Never claim an actual RPG Maker project if the runtime is custom HTML5/Canvas.
+- If migrating to RPG Maker MZ, first build and test a representative vertical slice in JoiPlay; do not assume a custom-engine feature can be copied directly.
+
+58. V17.0 FEATURE-PARITY MATRIX — REQUIRED AUDIT
+
+Create a matrix with columns: feature, v17 source file(s), current behavior, save fields, test, new-build status, regression result, notes.
+
+At minimum, audit and account for:
+
+TITLE AND CINEMATIC
+- Live animated harbor title scene.
+- Rotating lighthouse beam and moving water/highlights.
+- Wind-driven title details and rising lanterns.
+- Pause/visibility handling and battery saver.
+- Animated Harbor setting.
+- The Thirteenth Light eight-scene, 26-second opening film.
+- First-launch, enrollment, every-launch and manual replay policies.
+- Pause, mute, seek, skip and decoder fallback.
+- Reduced-motion behavior.
+
+CORE PLAY
+- Title, New Game, Continue, Load, Exit, Options and any download/source controls.
+- Player creation/name/look.
+- Movement, run, tap-to-move if enabled, bicycle and input mapping.
+- Phone, pause menu, dialogue, overlay lifecycle and input focus.
+- Scene transitions and staged loading.
+
+WORLD
+- All reported 55 maps; verify exact count and map IDs.
+- All reported 53 residents; verify current roster, IDs and schedules.
+- Bus network and stop access.
+- Traffic on valid roads only; seven reported vehicle types.
+- Driver braking, honking, varied dialogue, queue escalation, strong-language setting and voice fallbacks.
+- Bike movement and stationary animation behavior.
+- Seasonal environments, six reported weather conditions, forecast, puddles, wet steps, indoor/outdoor ambience, trees and snow.
+- Wildlife schedules and safe spawning/despawning.
+
+SOCIAL / DAILY LIFE
+- Resident schedules, awareness, line of sight, hearing and bounded eight-event memory where implemented.
+- School bell/attendance and school routines.
+- Bond ranks, gift preferences, mood responses, habits and secrets.
+- Cafes, shops, jobs, wallet, hangouts and gifts.
+- Daily errands and noticeboard rules.
+- Secrets and hidden rooms.
+- Side-story branches and lore dossiers.
+
+PHONE / COMPUTER / DIGITAL MYSTERY
+- Asteria OS phone functions and persistence.
+- Five computer environments and archive terminal.
+- Eight functional apps: browser, email, portal, files, calendar, journal, photos and settings.
+- Browser Back, Forward, Leave Site and history.
+- File/document reading, typed journal notes, mail read state and gallery rewards.
+- Little Star Garden pages, clue stages, hints, code, playable virtual area and world consequences.
+- All content stays fictional and offline. No real external website or real user account is required.
+
+ARCADE / PUZZLES
+- All reported 20 arcade games/cabinets.
+- Shared controls, difficulty, records, levels and lives where applicable.
+- Moth Maze, Comet Guard and Street Dash.
+- Chess rules, AI response, four promotion choices, capture promotion, cancel and unranked practice mode.
+- Story puzzles, hints, skip and save persistence.
+
+QUIET HOUR / WARD SYSTEM
+- Seven reported Quiet Hour levels; verify data and progression.
+- Night Patrol quick play.
+- Player name/look carry-over where applicable.
+- Four entity encounters: Hollow, Listener, Pale One and Bell Warden.
+- Entity-specific images, generated/synthesized sounds, tracking/glitch effects and timed contact presentation.
+- Actual chase pause during close-up; no hidden time advancement.
+- Full/Mild/Off settings, scream volume, glitch control, voluntary preview and reduced-motion cap.
+- Grace periods, cooldowns, telegraphs, retreat/retry and recovery.
+- Four ward actions/mechanics: Spark, Ward, Echo and Mend; preserve mechanics if useful, but re-write narrative meaning for the reboot.
+
+LEGACY STORY CONTENT TO ARCHIVE / REFERENCE
+- The 15 legacy chapters and free-time ending.
+- Chapter 15 “Rooms That Still Forget.”
+- Optional postgame case “Second Exposure.”
+- The Pale One fourth ward trial.
+- Bell Thread reward and legacy story-specific emails, photos, notes and rewards.
+- Tam, Sister Claire, Bluebell Laundry, the Historical Wing and other legacy plot-specific elements.
+
+The above story content is NOT a requirement to continue the old campaign. Archive it and study it for implementation examples. New story content may reuse a mechanic, map, character design or prop, but must establish a new narrative purpose and new continuity.
+
+59. V17.0 ITEMS THAT MUST NOT DISAPPEAR DURING RECONSTRUCTION
+
+The new main story is a reboot, but the following feature capabilities are important and should be preserved, repaired or intentionally replaced with equivalent or better working functionality:
+- Robust scene/overlay lifecycle with ownership and idempotent cleanup.
+- Map-transition render proof and watchdog.
+- Safe staged Continue/Load/Import with coordinate validation and fallback.
+- Safe save backups and no overwrite of a known-good slot after a failed load.
+- Single authoritative game runtime, not multiple drifting copies.
+- One-file/offline JoiPlay output where the chosen custom engine requires it.
+- Full computer OS with working apps and state persistence.
+- Digital mystery with saved clue progression and world consequences.
+- Living traffic that obeys roads, lights, crossings and indoor/outdoor boundaries.
+- NPC awareness and bounded memory.
+- Weather and ambient sound that do not leak into unrelated maps.
+- A playable arcade and Quiet Hour system.
+- User-adjustable accessibility, reduced motion and sound intensity.
+- Clear error reports and a recoverable player state.
+- Three manual saves, autosave, backups and export/import where technically compatible.
+
+If a clean new implementation cannot preserve a specific old save key or story flag, leave the old build and save data untouched, explain the incompatibility, and provide a safe new-profile path. Never pretend a story reboot save is seamlessly compatible with old chapter progression if the narrative state has changed.
+
+60. LEGACY SAVE AND STORY-REBOOT POLICY
+
+The new campaign changes plot continuity. Treat v17 story progress as legacy data, not automatically migratable new-campaign progress.
+
+Required approach:
+1. Back up all existing save keys before migration.
+2. Keep the old v17 build separately recoverable.
+3. Offer a clearly labeled new campaign/new profile start.
+4. Preserve settings and player preferences only when their schema is understood.
+5. Preserve general arcade scores or non-story collectibles only if their meaning remains valid and migration is tested.
+6. Do not translate a legacy Chapter 15/free-time flag into an unrelated new chapter.
+7. Do not erase old saves to make room for the reboot.
+8. Provide an explicit backup/export path and explain what carries over.
+9. If legacy story access is retained, isolate it as a legacy archive or separate build; do not blend two conflicting timelines into the new main campaign.
+
+61. CURRENT RELEASE LIMITATIONS AND HONESTY
+
+The v17 test report documents automated testing in Chromium/Playwright, static checks and touch emulation. It states that no physical Android/JoiPlay hardware test was performed. Video decoder support, device audio, frame time and memory behavior on actual low-end devices remain unverified.
+
+The new build must keep those statements accurate until a real device test is performed. Do not claim “JoiPlay tested” simply because the HTML parses as ES2016 or because desktop tests passed.
+
+The v17 build's reported remaining-roadmap items include expanded magic, other worlds/dimensions, time travel, space travel, additional biomes and New Game Plus. Keep them labeled as planned until they are implemented, accessible through normal gameplay, tested and included in the release notes.
+
+====================================================================
+PART FOUR — RPG MAKER, FREE BUNDLES, PLUGINS AND DIY SYSTEMS
+====================================================================
+
+62. ENGINE DECISION: ACTUAL RPG MAKER MZ OR CUSTOM HTML5
+
+The supplied v17 runtime is custom HTML5/Canvas, with React/Vite used as a development shell. It is not an RPG Maker MZ project.
+
+Before selecting a new engine, compare:
+- Actual RPG Maker MZ.
+- A clean custom HTML5/JavaScript engine.
+- Preserving and extending the existing v17 custom engine.
+
+Score each on JoiPlay support, Android performance, tilemap editor workflow, custom NPC simulation, computer OS, digital mystery, minigames, horror events, save migration, plugin ecosystem, asset compatibility, maintainability and total implementation risk.
+
+Make a reasoned recommendation. Build a vertical slice of the hardest Asteria requirements in the candidate engine before committing. The slice must include at least one map transfer, a working NPC/event, a computer app, a save/load and touch/JoiPlay input.
+
+If RPG Maker MZ is selected:
+- Create a genuine MZ project and label it honestly.
+- Use MZ's map editor, database, event pages, switches, variables, self-switches, common events, plugin manager and native save system.
+- Use only plugins confirmed for the exact MZ version.
+- Test the actual project in JoiPlay early.
+
+If custom HTML5 is selected:
+- Do not claim it is made in RPG Maker.
+- Implement RPG Maker-equivalent systems through modular DIY code.
+- Do not attempt to load RPG Maker plugin JavaScript directly into the custom engine.
+- Preserve one authoritative runtime and a clean editor/data workflow.
+
+Do not combine incompatible engines in a desperate attempt to get the best features of both.
+
+63. FREE RPG MAKER AND ITCH.IO ASSET RESEARCH
+
+Research current free materials from the following legitimate starting points. Open each individual page and inspect the individual asset's license and terms; a platform-level search filter is not a license grant.
+
+OFFICIAL RPG MAKER RESOURCES
+- Downloads and free trials: https://www.rpgmakerweb.com/downloads
+- Official material terms: https://rpgmakerofficial.com/en/support/rule/
+- Official product/resource support: https://www.rpgmakerweb.com/product-support
+
+Investigate relevant packs such as Dragon Knight Free Pack, ARPG plugin and accompanying graphics, Sounds of Harmony, SRPG Gear MZ and other currently available free packs. Check the current download page for availability and exact terms. Some materials or add-ons may be restricted to RPG Maker-made software, and prohibited sample-game materials must not be reused.
+
+ITCH.IO FREE / CC0 RESOURCES
+- Free CC0 RPG Maker-tagged asset filter: https://itch.io/game-assets/assets-cc0/free/tag-rpgmaker
+- Open MZ collection: https://open-mz.itch.io/
+- MinhForge free MZ plugin collection: https://minhforge.itch.io/rpg-maker-plugins
+
+Use itch.io filters to discover modern school tilesets, city streets, interiors, character sprites, furniture, animation, weather, plants, vehicles, UI, music and sound effects. Verify each item independently. “Free” does not always mean CC0, public domain, or permission to redistribute inside a game.
+
+ASSET SELECTION REQUIREMENTS
+For every proposed asset, record:
+- Exact asset/product name.
+- Creator.
+- Original product URL.
+- License text or license URL.
+- Commercial-use permission, even if the current game is noncommercial.
+- Modification permission.
+- Attribution requirements.
+- Redistribution/embedding permission.
+- Engine/version limits.
+- File formats, dimensions, tile size and animation conventions.
+- Compatibility test result.
+- Whether it matches Asteria's art direction.
+
+Do not download a huge collection of unrelated assets. Curate packs that fill actual art gaps and match the current pixel-art/HD-2D visual language. Avoid mixing incompatible perspectives, tile sizes, palettes, outlines, lighting and character proportions.
+
+Do not rip, scrape, steal or redistribute paid/proprietary assets. Do not extract assets from sample games where secondary use is prohibited. Do not treat AI-generated previews or screenshots as downloadable asset files.
+
+64. FREE PLUGIN CANDIDATES — ONLY IF USING THE MATCHING ENGINE
+
+The following are research candidates, not a requirement to install every available plugin.
+
+OPEN MZ
+- Open MZ plugin collection: https://open-mz.itch.io/
+- Open MZ Core page: https://open-mz.itch.io/rpg-maker-mz-core-plugin
+- The collection describes its plugins as free under the Unlicense. Open MZ Core is a shared dependency for the collection's plugins; inspect the documentation and version of each plugin before use.
+- Review relevant features such as movement, minimap, dialogue bubbles, fog, positional audio, afterimages, UI helpers, effects and developer utilities as currently available.
+
+MINHFORGE
+- 50 Free RPG Maker MZ Plugins: https://minhforge.itch.io/rpg-maker-plugins
+- Current published page identifies the collection as MZ-only, MIT-licensed, free including commercial use, with standalone plugins and optional category packs. It lists MZ 1.1.1 and 1.9.0 testing; verify the exact plugin's own README and compatibility notes.
+- Evaluate only useful plugins for event state, puzzle resets, inventory/economy, crafting, actor/party loadouts, objectives, collections, routes, scene bookmarks and development checks.
+- The sample menus shown on product pages may be examples rather than included UI; do not claim the downloaded plugins provide a complete menu if they do not.
+
+GABE MZ
+- Plugin documentation / collection: https://comuns-rpgmaker.github.io/GabeMZ/
+- The page describes free MZ plugins under a Zlib license. Verify each plugin's documentation, current version, redistribution and attribution requirements.
+
+VISUSTELLA AND OTHER PROVIDERS
+- Investigate free offerings separately from paid products. Free core files, sample projects, commercial permission, redistribution permission and attribution terms may differ. Do not assume the whole library is free or redistributable.
+
+OFFICIAL RPG MAKER ARPG / SRPG PLUGINS
+- Use only with the supported RPG Maker product/version and the applicable official terms. Do not take an official add-on or sample material into a custom engine unless the current license explicitly permits that use.
+
+65. PLUGIN SELECTION RULES
+
+Build a capability matrix before installation:
+- Core compatibility.
+- Input/touch/controller.
+- Movement/collision.
+- Map/event extensions.
+- Dialogue and choices.
+- Save/load.
+- Inventory/quest tracking.
+- NPC scheduling/awareness.
+- Minimap/location map.
+- Audio/ambience.
+- Weather/effects.
+- Journal/investigation.
+- Computer OS.
+- Custom horror events.
+- Arcade/minigames.
+- Debug/test helpers.
+
+For each candidate plugin:
+1. Verify exact engine and version.
+2. Verify license.
+3. Read README and setup instructions.
+4. Identify dependencies and plugin order.
+5. Check existing method overrides and conflicts.
+6. Install into an isolated test branch.
+7. Test fresh save and legacy save behavior.
+8. Test Android/JoiPlay if intended for the release.
+9. Document whether the plugin was accepted or rejected.
+
+Do not add plugins just to inflate the count. A smaller tested stack is better than a large unstable one.
+
+66. DIY PLUGIN / MODULE ARCHITECTURE
+
+When no suitable free plugin exists, the license is unsuitable, or the plugin is incompatible, build a DIY module.
+
+For custom HTML5, modules should be independent, versioned and documented. Suggested modules:
+- Asteria_Core
+- Asteria_MapSystem
+- Asteria_EventSystem
+- Asteria_Dialogue
+- Asteria_NPC
+- Asteria_Schedule
+- Asteria_Awareness
+- Asteria_Relationships
+- Asteria_Quest
+- Asteria_Inventory
+- Asteria_Journal
+- Asteria_ComputerOS
+- Asteria_BrowserMystery
+- Asteria_HorrorDirector
+- Asteria_QuietHour
+- Asteria_WardTrials
+- Asteria_Arcade
+- Asteria_Weather
+- Asteria_Traffic
+- Asteria_Wildlife
+- Asteria_Audio
+- Asteria_Cinema
+- Asteria_SaveSystem
+- Asteria_MobileInput
+- Asteria_DebugTools
+
+Each module must define its responsibilities, public API, dependencies, lifecycle, state ownership, save fields, error handling, cleanup, tests and version. Prevent circular dependencies and duplicate update loops.
+
+====================================================================
+PART FIVE — NEW STORY IMPLEMENTATION ROADMAP
+====================================================================
+
+67. NARRATIVE-FIRST MILESTONES
+
+S0 — Legacy story archive and source audit
+- Back up old chapter data, messages, lore documents, character records and saves.
+- Identify which legacy details are gameplay-only and which are plot-specific.
+- Identify user-locked character facts and visual identities.
+
+S1 — Story Bible
+- Write the complete premise, chronology, world rules, cast, factions, theme, central truth, twists, clue ledger, act structure and endings.
+- Audit it for originality, clarity, causality and emotional logic.
+
+S2 — Narrative vertical slice
+- Implement the opening sequence and first playable chapter segment.
+- It must include ordinary school/town gameplay, a clear character interaction, a computer or environmental clue, and one fair anomaly.
+- The player must be able to explore, save, exit and return.
+
+S3 — Mystery systems and journal integration
+- Implement evidence collection, clue linking, journal entries, optional hints, record comparisons and story flags.
+- Ensure the player can reason about the mystery through play.
+
+S4 — Core cast and relationship arcs
+- Add character-specific events and meaningful changes to dialogue, schedules and places.
+- Avoid stat-only relationships.
+
+S5 — Midpoint reversal and expanded regions
+- Add new maps and systems only when the story earns them.
+- Test all early clues against the planned reveal.
+
+S6 — Late-game escalation
+- Introduce magic, dimensional travel, time, space or additional biomes only if the new story's rules demand them.
+- Each new power/system requires a vertical slice and defined limits.
+
+S7 — Climax and ending
+- Resolve the central dramatic question.
+- Pay off the main clue chains and character arcs.
+- Ensure the ending is playable and not just a lore dump.
+
+S8 — Postgame and optional cases
+- Add character epilogues, optional investigations, hidden rooms, challenges and New Game Plus only after the main ending and saves are stable.
+
+68. VERTICAL SLICE REQUIREMENT FOR EVERY NEW SYSTEM
+
+Before mass-producing content, build one complete example of the system in the actual game.
+
+For a new narrative system, implement one full clue path:
+1. A discoverable clue in the world.
+2. A character or document that adds context.
+3. A computer/journal record if relevant.
+4. A player deduction or puzzle.
+5. A story flag.
+6. A consequence in a later scene or map.
+7. Save and reload.
+8. Test both discovery and missed-clue recovery.
+
+For a new combat or traversal system, make one real playable encounter/route, connect it to menus and saves, test success/failure/retreat and verify cleanup.
+
+Do not generate dozens of incomplete spells, enemies, maps or dialogue branches before one complete path works.
+
+69. STORY CONTENT QUALITY GATE
+
+A story package may be marked complete only when:
+- The chapter has a clear narrative purpose.
+- All required locations and NPCs are present.
+- All dialogue has been reviewed for voice and tone.
+- Clues have ledger IDs and known payoffs.
+- Required clues have backup discovery routes.
+- Choices have documented consequences.
+- Map/NPC/computer states match the story.
+- Save/load preserves the chapter correctly.
+- Automated and human playthrough reviews find no continuity blocker.
+- The chapter ends with a real payoff or an earned question.
+
+70. NARRATIVE PLAYTEST QUESTIONS
+
+During review, ask:
+- What does the player believe the mystery is at the start?
+- What new evidence changes that belief?
+- What can the player reasonably deduce before the reveal?
+- Which character has a reason to hide each fact?
+- Does the player have a reason to care about the outcome?
+- Does the twist explain the clues better than the false theory?
+- Does the reveal create consequences, or merely explain lore?
+- Are there scenes that are only there to sound dramatic?
+- Are there any characters whose only job is to deliver exposition?
+- Does the player still enjoy normal exploration and daily life?
+- Does the story maintain tension without constant jumpscares?
+- Can the ending be understood without a wiki or developer explanation?
+
+If the answer to the last question is no, improve the story delivery and clue structure.
+
+====================================================================
+PART SIX — FINAL HANDOFF AND BUILDER EXECUTION CONTRACT
+====================================================================
+
+71. WHAT TO DO FIRST WHEN THE USER UPLOADS BOTH ZIP ARCHIVES
+
+1. Confirm that the update ZIP is v17.0 and the older archive is v14.0 by inspecting their actual documentation and source.
+2. Inventory both archives separately.
+3. Treat v17.0 as primary and v14.0 as historical comparison.
+4. Diff the source trees; identify what changed, what was added, what was repaired and what was removed.
+5. Inspect `UPDATE_REPORTS.txt`, `TEST_REPORT.md`, `WORLD_BEYOND_MILESTONES.md`, `ASSET_CREDITS.txt`, package files, build scripts, gamepad config, save documentation and relevant source modules.
+6. Verify the v17.0 feature-parity matrix against actual code and gameplay.
+7. Identify any features the master prompt asks for that v17 does not yet contain.
+8. Identify regressions, missing dependencies, outdated docs and unverified claims.
+9. Back up both project archives and all user saves.
+10. Produce the audit and proposed clean architecture.
+11. Produce the new Story Bible and story outline using Part One-A.
+12. Build a small, playable vertical slice before expanding to the full campaign.
+
+72. WHAT TO DO FIRST WHEN ONLY ONE ZIP IS PROVIDED
+
+Inspect that archive and verify its real version. Use it as the baseline. Do not invent the contents of missing archives. Make a feature inventory, identify the missing systems, create the new Story Bible and proceed in safe milestones.
+
+73. WHAT TO DO FIRST WHEN NO ZIP IS PROVIDED
+
+Use the full master specification and approved new Story Bible. Build a clean project. Do not write that you reverse-engineered Asteria's source. Create a playable vertical slice and a clear source structure before expanding.
+
+74. REQUIRED AUDIT DELIVERABLES
+
+Before destructive changes, provide:
+- Archive inventory and version determination.
+- Source/runtime/entry-point map.
+- Current map and resident counts, verified against code.
+- Feature-parity matrix.
+- Current bug and risk register.
+- Existing save schema and migration assessment.
+- Asset and license inventory.
+- Plugin and engine compatibility assessment.
+- Current automated-test summary and device-test limitations.
+- Story-reboot proposal and Story Bible outline.
+- Clean architecture decision with reasons.
+- Milestone plan, capacity estimate and acceptance tests.
+
+Do not stop at the audit if the environment allows implementation. Continue with the approved low-risk vertical slice and deliver a playable increment.
+
+75. REQUIRED END-OF-MILESTONE REPORT
+
+For every milestone, report:
+- Version/build identifier.
+- Files/modules changed.
+- Features added or repaired.
+- Legacy features preserved, reworked or intentionally archived.
+- Story content completed.
+- Assets/plugins added and their licenses.
+- Tests performed and exact outcomes.
+- Device/platform used.
+- Known bugs and limitations.
+- Save compatibility and migration results.
+- What remains unfinished.
+- Exact path/name of the new playable ZIP and source ZIP, if created.
+
+Separate “implemented,” “tested successfully,” “implemented but untested,” “partially implemented,” and “planned.”
+
+76. FINAL OBJECTIVE
+
+Deliver Asteria: World Beyond as a fully playable, polished, coherent RPG with:
+- A genuinely new, original, twist-driven story and meaningful lore.
+- Distinct, believable characters and memorable character arcs.
+- A connected living world with purposeful locations.
+- RPG Maker-quality maps, events, switches, variables, databases, menus and progression.
+- Functional computers and an offline fictional internet.
+- NPC schedules, awareness and bounded memory.
+- School life, social systems, jobs, shops, transport, errands, arcade, puzzles and secrets.
+- Psychological horror with fair encounters and accessibility settings.
+- Carefully staged supernatural/RPG expansion where the story earns it.
+- Legitimate free assets and compatible free plugins where appropriate, plus original DIY content.
+- Stable saves, reliable transitions and error recovery.
+- Android/JoiPlay support verified honestly.
+- Clean playable and editable ZIPs, credits, licenses, changelog and test reports.
+
+Build the real game. Do not settle for a plan, concept art, mockup, empty UI or disconnected feature demo. Be ambitious in storytelling and disciplined in engineering. The game should surprise the player because the story is well constructed, not because the writing is random. Every system must serve the experience, every twist must be earned, and every release claim must be proven.
+
+END OF ASTERIA: WORLD BEYOND — ULTIMATE MASTER DEVELOPMENT PROMPT v3.0

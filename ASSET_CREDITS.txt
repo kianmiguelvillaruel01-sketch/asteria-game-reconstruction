@@ -1,0 +1,78 @@
+VOLUME TWO (v20.0): vb_marsh, vb_remainder, vb_h1988 and vb_highdark were made
+with an AI image tool for this project. Creatures, animals and new tiles are
+drawn in code (src/js/beyond/art.js). No outside packs were used.
+
+ASTERIA INTERNATIONAL SCHOOL — ASSET CREDITS & LICENSES
+=======================================================
+
+Original project: Asteria International School RPG, supplied by the user as
+the archive in kianmiguelvillaruel01-sketch/asteria-international-school-rpg,
+commit 1aac206813a9a0f380050b2f52bb3bdd99610b4c. The original artwork,
+engine, story, saves and character designs are retained in this update.
+
+- Character walkers, portraits, props, tiles, buildings, vehicles: procedural Canvas
+  pixel-art generators in src/js/world/art_*.js (no external spritesheets).
+- Original title and event illustrations, icon, and Hollow: supplied in the ZIP.
+- New chapter backgrounds cg_classroom, cg_bluebell and cg_historical: generated
+  specifically for this update. New crest and arcade sprites: SVG and Canvas.
+- v17 harbor art (halden.jpg), the new train, camera, group print and clock
+  plates, and the Hollow and Bell Warden close-ups were generated for Asteria.
+  src/js/world/harbour.js animates the scenery. The Listener and Pale One masks
+  are original transformations of the two Hollow plates via scripts/film/masks.py.
+- The Thirteenth Light: new 26-second opening, drawn and animated with original
+  and supplied Asteria illustrations in src/js/cinema/sequence.js. Encoded by
+  scripts/film/render.mjs with H.264 video and AAC stereo sound.
+- Opening score: an original arrangement of the supplied Fog over Halden theme,
+  synthesized in scripts/film/sound.py. The Quiet Hour vocal effect is also
+  generated there from oscillators, noise and filters. No third-party recordings,
+  movie clips, franchise characters or sounds from another game were used.
+- Asteria Pixel font (src/assets/font/AsteriaPixel.ttf): original 5x8 bitmap font
+  drawn in scripts/build-font.py and compiled to TrueType.
+- Music & SFX: synthesized via Web Audio API in src/js/core/audio_engine.js.
+  Optional driver voices use installed English speech synthesis voices only.
+- Little Star Garden website & Star Garden area: original Asteria fiction; no real
+  website, brand, layout or copyrighted character was copied.
+
+Third-party runtime dependencies: NONE inside the shipped JoiPlay pack.
+Build-time / web-shell dependencies (bundled locally by Vite into one file):
+- React / React DOM (MIT) — thin web shell only; not used in the JoiPlay pack.
+- @fontsource/m-plus-1p, @fontsource/cinzel and @fontsource/cormorant-garamond:
+  SIL Open Font License 1.1. The Latin subsets are bundled offline. Licenses are
+  in the packaged game's licenses/ folder and in each source package's LICENSE.
+
+No remote URLs, CDNs, external fonts, external images or network calls are used
+during gameplay.
+
+
+==================================================
+THE UNCOUNTED (separate story)
+==================================================
+ASTERIA: WORLD BEYOND - ASSET CREDITS AND LICENCES
+==================================================
+Original project: Asteria International School RPG, supplied by its owner.
+
+NEW IN 18.0, GENERATED WITH AN AI IMAGE TOOL FOR THIS PROJECT
+  src/assets/wb_supper.jpg, wb_net_loft.jpg, wb_shelter.jpg, wb_gate.jpg,
+  wb_wall.jpg, wb_count.jpg
+  Writing on the wall register is real text drawn by the game.
+NEW IN 18.0, WRITTEN FOR THIS PROJECT
+  Story, dialogue, websites, books, notebook, deduction panel, film
+  sequence (src/js/cinema/sequence.js).
+
+FROM THE SUPPLIED PROJECT
+  Characters, portraits, props, tiles, buildings, vehicles: procedural
+  canvas generators in src/js/world/art_*.js.
+  Title art, icon, remaining event paintings and Quiet Hour close-ups:
+  supplied with v17. Its credits describe several of them as generated
+  for Asteria.
+  Music and effects: synthesised in src/js/core/audio_engine.js.
+  Quiet Hour voice: src/assets/quiet_cry.wav, synthesised by the v17 project.
+  Asteria Pixel font: drawn for the project (scripts/build-font.py).
+
+THIRD PARTY
+  Cinzel, Cormorant Garamond, M PLUS 1p: SIL Open Font License 1.1.
+  Licence texts are in the licenses folder.
+  React and React DOM (MIT): web version only, not in the JoiPlay build.
+
+NOT USED
+  No RPG Maker material, no itch.io packs, no plugins, no recordings.
